@@ -1,9 +1,0 @@
-# Extension of the two-outlet cost study
-
-The December 2026 extension follows external AI-assisted editorial feedback on the V3 manuscript. It is exploratory follow-up on previously studied sandstone images. The original protocol, attempts, stopping rules, and manuscript remain archived. This extension uses local CPU time on the original workstation.
-
-The crossover protocol specifies comparable solver backends, small volumes, larger slices, three absolute budgets and a controlled native-thread sensitivity. The adjoint protocol specifies fixed, block and adaptive dual solves, an offline audit of unique trajectories, and a manufactured check of the spectral assumption. Timing workers run serially across both protocols. Each series has its own finite budget and retains unsuccessful and unstarted attempts. A separate overall ceiling of eight hours from the public protocol freeze covers the extension, analysis and manuscript preparation. Earlier completed V3 trials are not rerun or pooled silently into newly measured pairs.
-
-Report any reversal as an interval between measured grid sizes for the same cases, methods and budget. Show a missing pair explicitly. Do not interpolate across dimensions. For the multithreaded runs report the requested and observable thread settings and measured CPU utilization. For the dual-method comparisons report cost and checkpoint delay together with independent qualification. Interpret diagnostic failures under deliberately invalid assumptions separately from solver returns on the sandstone cases.
-
-The cost study uses measured elapsed time. A target cost ratio, a crossover or a favourable reviewer decision is not a completion criterion. The three original allocator exceptions can be diagnosed only to the extent supported by the preserved exceptions and the installed binding. No 20 GiB default-ordering solve was attempted in the original headroom-excluded slots.
