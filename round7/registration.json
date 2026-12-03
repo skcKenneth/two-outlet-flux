@@ -1,0 +1,2641 @@
+{
+  "code": {
+    "round5/crossover.py": "cf97e5184f760528871b08df911f1bb153a053abe61a762ab19d65091c4a8899",
+    "round5/crossover_numerics.py": "d3d062f42f5d93887bda521ba5e6cb84b818b610756a2d4be1af420cb0250464",
+    "round6/equal_assurance.py": "7d91a97d69de813082e2f3c8dc918bf143d9e109a4a8dddb4416a5350c419269",
+    "round7/RESIDUAL_PROTOCOL.md": "a5dc69c3e16ba960d255d6000609ea9f9dffe791e5bf95bf3ccd1090547890cc",
+    "round7/residual_numerics.py": "c78bfb8ccdf50727945f35db095a48f31fac9b6a94e64d1e56d904601705c8b2",
+    "round7/residual_study.py": "fd3c1955f13c45f2ad20b43495a5509fe92bdb2cae739a45d81d937aa6062e91",
+    "solver/certificate.py": "884b642d482c864cd99fe005bbbf02e9e843dff6bc4b2c2a663ab00f1735b1c4",
+    "solver/direct.py": "745b2ebecaf579dd05fdd6c6aec6e09c1bb029527deac661aec6d6e41f0335cb",
+    "solver/fixed.py": "6f8616c1894d920bdebd499383235bd097490d0722b5051394321f081f8f0df0",
+    "solver/fv.py": "8b6fa6b451828bd30cfc23112504bb4aa22db6f52698c0209565ed974f4a1cab",
+    "solver/inputs.py": "6ba6a3f251dc180f25053fca7349da917911759e7f780e24e04148151ad3ff2d",
+    "solver/monitor.py": "8db7d196b5db31ecf71223e245a4da69ecdef40ac78cd5aee7aaab7c7e1d92f6",
+    "solver/policies.py": "b98db0063bc000e3756af1f7629105b61df08cb8849d104010745e7ee74d1085",
+    "solver/reference.py": "25c3a4c03f3b7fdd316d1a182018dbef44392d0240bd3c17447936a60c14482c",
+    "solver/sources.json": "7a49c8e1d8b385a1398b9cd88dc28210cd7a0cc6e4871ec7ea53170e07c003da"
+  },
+  "environment": {
+    "architecture": "AMD64",
+    "cpu": "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "os": "Windows",
+    "os_release": "11",
+    "packages": {
+      "cvxopt": "1.3.3",
+      "numpy": "2.4.6",
+      "psutil": "7.2.2",
+      "pyamg": "5.4.1",
+      "scipy": "1.18.0",
+      "threadpoolctl": "3.6.0"
+    },
+    "physical_ram_bytes": 33363447808,
+    "python": "3.12.13"
+  },
+  "frozen_utc": "2026-12-03T13:13:29.450550+00:00",
+  "limits": {
+    "rss_bytes": 10737418240,
+    "threads": 1,
+    "total_worker_seconds": 2700,
+    "worker_seconds": 300
+  },
+  "reference_inputs": {
+    "3d_S1_N12": {
+      "field_sha256": "1a915737c25a99cfe97658534b91d5d791ba40c5d961396f22e0335101f224ec",
+      "receipt_sha256": "4498a35ca34870a91f16a701c4042d28b181341ca8e0c79c15453170a29d29f4",
+      "system_sha256": "59a24ddadfdac3d932f8da9e2999b271f48e2e0e2a3c7679f5993cb02f195fdd",
+      "vector_sha256": "8a8bb8fdce5cae0ad189dc03b6f4d0e98601c59742ab69a9823c37b3d341daf7"
+    },
+    "3d_S1_N16": {
+      "field_sha256": "2a42f8e703eb0f4f74be51353e746b0b77c07f88a1cdf4a3dbe538a082a54b7b",
+      "receipt_sha256": "2dfd9188ec538dbad253ce7ca27a5e7b6e339612b620c82b8d1f8891e952ce5a",
+      "system_sha256": "cc857c9ca666ce78911ea9eaffd0eeb1c858f6551083c13b34c1717b083213b7",
+      "vector_sha256": "ba1316b2745f874ad13ebbc35a7a490e7e42bf6a9c8a936fb1f4950d8d2b00c0"
+    },
+    "3d_S1_N24": {
+      "field_sha256": "5cef3e31839bf2077b03a15a143cf3b4c94f100786595371d9e6f6f050eead1f",
+      "receipt_sha256": "f7dc0e80e69d74d773ac88fe5606090b9ff9a9c439bafda311c046e8ec1ba897",
+      "system_sha256": "82e7218daeead7900e3d6051f7382514bf8246ff5da2e356099abff7cc7b6a5f",
+      "vector_sha256": "e87ed1e292a1e6c6e2ba8af8e94c14c54bbf25c693fbd452661da79a243efd78"
+    },
+    "3d_S1_N32": {
+      "field_sha256": "3520266ddd64dfd6baefcb5abc61ba7d134203de83caa52d91d9b5c046789045",
+      "receipt_sha256": "f90f533a3bad6cac3405557779b18afceea48743963420d961ca60574735241c",
+      "system_sha256": "cda8c9509fc11798924ef7315af29e3126f28f826c36f74e0f7493718a05ffe7",
+      "vector_sha256": "1d98fc7a0853604ba17737a4dbe7bbdebf56392f980f5448bf81e53b3d098b86"
+    },
+    "3d_S1_N40": {
+      "field_sha256": "53cdbedf7090538fbb6c209d78c1ce1cc6754eb8fdf5d2ec4b0baa83e1faa0bd",
+      "receipt_sha256": "00172455d12384841f7fdbf4ef0cbf006c5e87986e2b7ff731ba516d5a17b18e",
+      "system_sha256": "f3ce50da5df9e4982e76a11674483413cb24018fb0988e34cb78d6c748702f30",
+      "vector_sha256": "1a8ece724031bd3784d7ab03d8ea1bc4bd1dc1dbaa74870309547025ab987f39"
+    },
+    "3d_S1_N48": {
+      "field_sha256": "f0b5f42e35ef8c148b00e09ff1a80dba49e5baed34f4dcd6dd4097250c01f0c8",
+      "receipt_sha256": "cbdbde5ad9a63a17ea6854b25cd05c0e953f373ad4b5b45d7fa013c39403f58c",
+      "system_sha256": "298bb4424c58b384efcf05199217e91965e2c4c9e9de7b283de79eb3f33d273e",
+      "vector_sha256": "5e1dd225aca6071176f2901cbc734dcdfa1d01115893bec5ab6fe80eab34afef"
+    },
+    "3d_S1_N8": {
+      "field_sha256": "789b847b7dbd7e16bc3519e85943b26beb2ce70bd9fdf96ca987631c24b9cc9b",
+      "receipt_sha256": "4fa4f0ef4ed8d5400d35a3ce02e2d2afda95e9a56c49874091577c1d37ea156d",
+      "system_sha256": "392c74850422c70e10bd8649b28757cf73f5b4a282eef4b0a5abb0e5f03cef20",
+      "vector_sha256": "9a3e03d03c4a8652a5a179e31c4f1691f569e0bc43a3a60e2c0b48a7603f03f3"
+    },
+    "3d_S1_N96": {
+      "field_sha256": "3350cb8c555cc32474c40055b2bca3350e2aa8fb6c0cabbc9cf78f3e2bfce49c",
+      "receipt_sha256": "275508b7462d0a0334e22e9602efc82cc19aac096f7fa4dd17f3e551fa5bbc30",
+      "system_sha256": "4abc44d13c322797e469586f250c8ba5b2b6f1b5d327264e059dee5205bad722",
+      "vector_sha256": "abbe41b2c6f6bac16a672ab23b4e8e9ffb29fd64ca615ec72cbf3c0b7f5e751b"
+    },
+    "3d_S2_N12": {
+      "field_sha256": "4e29d7ea1d95e30da4b11587eafdca44fbebfc19fd09741e5fe59c2ae177a923",
+      "receipt_sha256": "d0f33607705e788828d6e82da8672f54c27aab53b49538478079b4014a00ba5b",
+      "system_sha256": "8f3365aefe79fb054d7fa10ce8ce11748e300df55168280bfaba086e5f6f9cf8",
+      "vector_sha256": "fc0579421c093f2ad674bed7e41a622525cb15575bbb64c0d13225e919fdfd96"
+    },
+    "3d_S2_N16": {
+      "field_sha256": "7588bc06f433db72255f052150891e0ac07cc47e5522d26986bb8aff20df0bc6",
+      "receipt_sha256": "6217892980eba3d33ba47f5a9df5fafb4238d68c23ab63f605d85987d19c7c17",
+      "system_sha256": "3ea9610c2eea83fd9ebd0e84472e1baf6b7bc148835d67a5ba60bea22de54b47",
+      "vector_sha256": "ab6d025c3be3167c0c81cd175ca4db015b9033e555dc2e4216b5cc8756b92234"
+    },
+    "3d_S2_N24": {
+      "field_sha256": "5504b4041fd0a5e79a401bc6d3a441dab724094894bc86307061e03f1fe3638f",
+      "receipt_sha256": "49e57fc9aa8634e057e7e9d6e022fd61e0dcb45627e587c39d5f5035bf7980b0",
+      "system_sha256": "70e4fdbe9d2703844c54674122064988adbad64291c88172f608b25cdbdfae2f",
+      "vector_sha256": "4626790f911a0a139ff55bf4a04b8e43f30196a03df363451e0e6ec36f313a42"
+    },
+    "3d_S2_N32": {
+      "field_sha256": "9f337f3b6a22bf28717454b1aa3b9bdfee1f89407d5b891406c458357ce87ac5",
+      "receipt_sha256": "6a1c23fcefe1e929f9b86e9799fd8c0a4e752e298da2f0959500d67c8e92a29a",
+      "system_sha256": "cf12aace539d0f48d00eb6222a2c7b003df147874bf5d1ded7d06b270be7e913",
+      "vector_sha256": "ef41ece8e5198b8d2d08b5a1c1b2e00282c18c7e345af6c51d89279cebbfbb72"
+    },
+    "3d_S2_N40": {
+      "field_sha256": "8a5074446765905302c48194e31ca9fb6766304217eafb4bb067af8451357fe0",
+      "receipt_sha256": "85b2bb3f8a03f3585f2a007a8dc89e3a1d98ce444a9d28c9c950f41e92c0e920",
+      "system_sha256": "67b3f3587df9c4cfff21643347798abe8cd6fdede954f8b51681f32ab980c15c",
+      "vector_sha256": "ec10ede6b0863ef7ab9a0c0d7a75de83dbbdfda92203f4e0132cfcc42ab5a053"
+    },
+    "3d_S2_N48": {
+      "field_sha256": "4c8f50b2747af8be2f2b4d6395bc9e798e9df0b040dd60b6d738354b47a3b3ec",
+      "receipt_sha256": "2c2fd00b884c23a7b79559a2414b8987dc2e2c7d6f0f7b33cac3f251078f32d8",
+      "system_sha256": "9a2ce442bda7f6a8655ce2a3f77110957e805b9b08888d0f025750032c291bbd",
+      "vector_sha256": "b02e53d51ff28da4444dfabce68f9eabbe087239a86f5f0742949ab0e0a572f2"
+    },
+    "3d_S2_N8": {
+      "field_sha256": "883e5d39b628e81875ed61585fce62e3bf859fe854ca5ded9521443283dcd0d5",
+      "receipt_sha256": "3cb76d70125195edab2c09e3e0d184ae609a0d51be1cf5cba1ce3c7b31e651f1",
+      "system_sha256": "9a7979bcdc0d0e235ff8602658756620917ea46f739812eb21a123dd53c4b212",
+      "vector_sha256": "ddf701d213281c7f95a3a7347b2147275e15d2ff87c2428cb5afc6f392e4e549"
+    },
+    "3d_S2_N96": {
+      "field_sha256": "afa3f967f46e57e32b97181beb6a7f04a00723ec75e5b5732f663278508b77b5",
+      "receipt_sha256": "69bfa0b5017676598d0c1ab8e6d97abb06b95c8129e41f0c93ae559464214475",
+      "system_sha256": "b324de5604393bbe75b8d96d8939333955296803dcfe89c7b02e6356149ebe70",
+      "vector_sha256": "039640b86fabf4c59c703a11fa7cefe8184a0ab9e5eb985be2cced71f1fe3f8b"
+    },
+    "3d_S3_N12": {
+      "field_sha256": "f2fb5e5add694c09188a9c032851978e40439a8cf107b199e65d41993c7f4911",
+      "receipt_sha256": "db54e2ae68550c803ff4628be8fbd6cdf6b94febf0afff1c2be027cb45838bdb",
+      "system_sha256": "47052fcc1e58b650947d9d7571fb8d4a20891659e86b90bfd601fee02fb9c979",
+      "vector_sha256": "68e23b6372b781d8583f317a39279a07a93d90acdc2e672f720c53d90f35cd5a"
+    },
+    "3d_S3_N16": {
+      "field_sha256": "227a99b7c6792c0c9017b5e8410b70f4d852aa78e7b7cf0a7e85babeb67938cc",
+      "receipt_sha256": "0ebfd2c6116657f1cae4beed0cc5e39cf9187f0221badea435c2c3e47ab301b9",
+      "system_sha256": "520d088ecc59fa06ddaaae9dc2efb581c65835ffbb1b64c54e2711a6453fa1ab",
+      "vector_sha256": "d01e48afd9173a8e1d6c7b0673c100b6ef023e91d9019117f1ab773076e94cde"
+    },
+    "3d_S3_N24": {
+      "field_sha256": "eabeed8bdb5679b621b6d4b7702e51c7f66e7f6e37445a149211829e1437721d",
+      "receipt_sha256": "34462e17a51fd7c6c76e7f0073dee479a51b8ed67266626ebdd141917a7ee7f2",
+      "system_sha256": "9625aa2c5eef6135116654f01627c0df00d96675e316f798ee98a7bb74af258d",
+      "vector_sha256": "d5e2a2bd3099bd3fd16ca440f725c94b1a927468b474735e8663c5c14dbd4c4f"
+    },
+    "3d_S3_N32": {
+      "field_sha256": "b0870f71990c05f8fca79576910f3091e4a1b26e85c2b4170a67b9d96e26e6e8",
+      "receipt_sha256": "4026d5199e0369df8d734d6e2f453fd1d0b600c0ba57e52ca206dba2c51a7ead",
+      "system_sha256": "14481f22ccd4ce5b5ee666a906b7e795879f3898adbba2b4afa2686a9081dc90",
+      "vector_sha256": "2cdbbb19fc2cc752ab9d3698953b31956b4742171de6cdde00e646f787f22748"
+    },
+    "3d_S3_N40": {
+      "field_sha256": "c0daac86745a9610f5c21231524ccb65099a192820ee43b5f397e27eb69240dd",
+      "receipt_sha256": "6903b250d3c35cbd5af0f146c5fcc3edf7bf8d70076d531f4b7d7bb8646cc64e",
+      "system_sha256": "af35c04330ce729d21b92243a407ebe85110fdad7562c853b82780766d43593d",
+      "vector_sha256": "10e8a40a46cffabbcb1906ddb05a2945faa0c8b854e25cbc45a3af5b4ba8525b"
+    },
+    "3d_S3_N48": {
+      "field_sha256": "3010dbb7028579bc69971d60fbb607b92a80650e1722555d7e4f5aa65975b565",
+      "receipt_sha256": "8a8edc176bb3d3a13402604664638c790db73715f54a764fe82e26f55458cbba",
+      "system_sha256": "d6979a144a0c232ee4c73164259d0bbfece2c030662be330a8b26bb67a396202",
+      "vector_sha256": "2eedafbfb9d31148030949ab7ecfa3d06f8fb45c177c8292542dc7c0d71c6303"
+    },
+    "3d_S3_N8": {
+      "field_sha256": "757eadb9d70c0d281034095c8acc0bdb59b5d8c567abb283b542f5ff4cdbdf48",
+      "receipt_sha256": "b4d3d28f9eb602ab8ca4f914c49367bd6960d8ff7f8614d7fdf24d16085956f7",
+      "system_sha256": "1d969dbe478c4ddebb0dd535215037a00af5662a2ec640efd3ac1111b6d91075",
+      "vector_sha256": "70a93ad926b9de79da5b7bcc93e19b4b4088e96bfa41081b93ffebe39d449035"
+    },
+    "3d_S3_N96": {
+      "field_sha256": "3f3484ea8d2c3aa5e589f4a3124076b43e7ec9a6bb91f6b603bccf53e8c43798",
+      "receipt_sha256": "2125da1e27e2c85749a54d3cc3ccdc187d7f7efc0d5cc4d841fb0a138c248a27",
+      "system_sha256": "ec8434733e885b08215777d7c494dd7f7b8ae4d3c6a386f233c8cd43d6c1164f",
+      "vector_sha256": "c6d48d26e513a10b873e4ea8192880db58c0c289d35978b67e3f286314dd8892"
+    },
+    "3d_S4_N12": {
+      "field_sha256": "defec28783b3653ac2ff50870491ae571272a80551f2083c16dbff585af9a37d",
+      "receipt_sha256": "c3276c5339d85d3316706fb942d2207cd0f7ab56791e930c58641a910e5e4d59",
+      "system_sha256": "fa09f1dbb21409190429a0d16427151509bb96335f5cee09a4967650067d63a5",
+      "vector_sha256": "c547de331345c741f0f1d49833a50d64ac49681ce170894eb1188b340d611ad1"
+    },
+    "3d_S4_N16": {
+      "field_sha256": "bcca4e4b8484c93aba6b4e3ccc9b4e1585139c9430eccc3c7f906d7801c367f0",
+      "receipt_sha256": "7c3387ceb67672d4a0a6699b856a024db56007a2f448c4c7c24dfe747ec858be",
+      "system_sha256": "6618c4febe92be564b1eb41c4587d4530ece1ca3aad0249b6dcda56dd3fe6803",
+      "vector_sha256": "12b7fca8b0bbb0f56e1ad300397f3a0554e7bc7c465753aab1f00fe840d5b1e1"
+    },
+    "3d_S4_N24": {
+      "field_sha256": "b5a94b94f5a1af19b3cc2371be466471153affb6d6a565c8dae95f81c5b53b64",
+      "receipt_sha256": "53d47fa6fd54a05ac2205157d6a8cd49810cb01b199fa28693df35d270373c0a",
+      "system_sha256": "b48957d0f075a4f44118af6b29a18062f7f294e87962086d1d95aa21116c9a70",
+      "vector_sha256": "5516dcd62eb6f80663a1a76289417d96ed40c72f44e2ba9fe73c47a1dd5820b3"
+    },
+    "3d_S4_N32": {
+      "field_sha256": "dbe19017655db855acf6fd2af0a785466f49667aff9401c42437bb8318dc525f",
+      "receipt_sha256": "7ff8126dc81a6c2c5682efc26f20586a7ce9e23fdc50fe063fc4109d56466ef3",
+      "system_sha256": "af0be72bca304a5b17377e8fabc254a8a59f8c2be1d6734ed640a3754d813511",
+      "vector_sha256": "42041c0f2b482cf085a7da586afacab1e0566ac654b76e4346546775c1efbbe8"
+    },
+    "3d_S4_N40": {
+      "field_sha256": "6645eae378fd2edae5ffd67927f38c9a21eac1b9265edb5939b0aa71815c8c01",
+      "receipt_sha256": "d1c3d9188f9d3cf15cf27820bbfc2be9fbdda2b6c1c36c3e9079f07433d50628",
+      "system_sha256": "17c366289b93a2ac3959c2694f0875bb9e051037f9189d53b0590a46b08622e0",
+      "vector_sha256": "7e2700cd32a5e24700576bddebe7dce6da7d7a348d8eef5a946550899ca462a0"
+    },
+    "3d_S4_N48": {
+      "field_sha256": "7187019508156e2178e1fd8f111a3c5759bfe806667d1ed3ea770c3ce1d90230",
+      "receipt_sha256": "81da766a503831391e3329db34d8f9be1dddba1bfec5d8c894a3c57058bbb5ea",
+      "system_sha256": "afb08e9f61c6b1e59eef315084e715e9acdecbf9482a3aedddf9e611f9302051",
+      "vector_sha256": "1736e21e2c191467f77d02b865dd3f62eb9ab37bdc49b7618b56a6dc85925c52"
+    },
+    "3d_S4_N8": {
+      "field_sha256": "4154ff201ed91b8c0b916cc98e3252cc08620b2fa93505e1ce5ff9dca09175bc",
+      "receipt_sha256": "b653794b8fb4e812f3a496fcb7cb9d69e9dadfb0510b6d1604f8d796991557c0",
+      "system_sha256": "7eea4675a7e440e07d18294ee444562f6e324e9f137bbf8da80c9e91b2647d16",
+      "vector_sha256": "65bf497cdd588dcd78f57fb17ddbbd2e2a49dbe8b8c626471b8a4d8db920169c"
+    },
+    "3d_S4_N96": {
+      "field_sha256": "bf58430cbe870d78b2a50c249a4bbccdf834b98dfbd00bce17555328cee87827",
+      "receipt_sha256": "9641acb49b7853e99f865c09bb4185d5a6725b3c2dd3c57a493419de41631331",
+      "system_sha256": "53ef68a00195c345d8a255a7f0e4269337a52a73ef69e7314f7a12e61fb8b774",
+      "vector_sha256": "7fadc3c71b5f8962797c50d7751a423ab47b1d653d5c85de809a89a0eb92eb82"
+    },
+    "3d_S5_N12": {
+      "field_sha256": "0bb9449ec21e38a2f7ce65c924cfcb21aa1953c1e60eae847d8a0d45393e7a08",
+      "receipt_sha256": "0b9649a9c9c5a7d7238808eb477f2cb8ee958f433f14aa8c9cd54a298859a94c",
+      "system_sha256": "36ebcd33c738b9d5afaa395f63a707929d04e79dcb74827bc050ddd0bac787bf",
+      "vector_sha256": "f5a543fa34400b5cef5ff34f7f8ea4a6bd24dddada037eaea84a9a8ec50ce011"
+    },
+    "3d_S5_N16": {
+      "field_sha256": "28a8b90f687395ee3cf95279b0cf22787e3e12a55618a2faa4bddfc3c7881c85",
+      "receipt_sha256": "90015f54b2b4928698eca80bb75f81abe669fbdc96610a69ae960f7fecc93ec7",
+      "system_sha256": "187808f861a0328d7168ad5a398cb53c235b917809973af532728c81b1248503",
+      "vector_sha256": "e716277cd6a030b8778f202bc9f47be67584a00d36fc4302739c8fc67afb87ef"
+    },
+    "3d_S5_N24": {
+      "field_sha256": "d080d904058feccfe937aad04f0312e944992013174354bad9fb124b914a21d9",
+      "receipt_sha256": "b7f35e63390bd06bf901dbf4d1f605ed3aac8931fccd56bf772f201d558aac6a",
+      "system_sha256": "af368880ae1fc9d013caa375deaeea759b5a147fda92fd9dcbfaeff93243fe60",
+      "vector_sha256": "c3d5c09c900259b154406f2080b420206038f9a573947231676e8d4e5ae55fe4"
+    },
+    "3d_S5_N32": {
+      "field_sha256": "0e929bd579ad15a9c6f778c084907ac98bf1feb7e061eeb6a9cceace43db68d9",
+      "receipt_sha256": "fb27f82e679247259892f7483909ed580233ebf0fc30f89a73e2786019713f69",
+      "system_sha256": "4c0fe756a8a576cd52c23207da43ff85b433af843af9b85b28c17d40e5c6ece9",
+      "vector_sha256": "a10fccdd6cf33bdc7c0e53402dbfc1b20da31da9ac737c90912608d91e4e0ede"
+    },
+    "3d_S5_N40": {
+      "field_sha256": "fd22f4c2d80079d128aef86de1876354bcca9743eca97b679d754643044c1f44",
+      "receipt_sha256": "7660a8381860bb2401b071ee23a6fe4d59dea86ce1f3ab45f5eedfde42136fb8",
+      "system_sha256": "a45926cf3a5fe6c5167d1f46d11ff1663680eb0a5ea1991fa0bc494088c95711",
+      "vector_sha256": "bf640437859d3e65cbb9a2366cccf6d89ea6cd211605c3603c43642a15e55467"
+    },
+    "3d_S5_N48": {
+      "field_sha256": "e57c8e40b9b7e839cda7b20e3b41d43a4eea05487a6b5014adffd81b8323a79d",
+      "receipt_sha256": "7436a7ced3e05261538b05fae1f9ec3157b4fd7585f1c7c22b4dedf288d775ce",
+      "system_sha256": "e65a3c1955bc4debc5447c0fe03ab1b45c5abbfef3c41b31de1e83c667b4072a",
+      "vector_sha256": "10d6b32c24a0a1a356f99863d0ec926a5e434e9cad686b2508891adb7615c3df"
+    },
+    "3d_S5_N8": {
+      "field_sha256": "e2484a901f48733d9fca7d45232f22dc13c98b8eb969c29d2d95c62b6ae611c9",
+      "receipt_sha256": "5f9f7bf3a762c6db78495cba86fbce9b394b79185d8f04ba5bd03b258a91f579",
+      "system_sha256": "b1f6c2d9629218abdefeb6ea8a8332831caff36cbdd1221e022c9e36467ea4d7",
+      "vector_sha256": "e4e58d510381e59855f741afc256de1fbe1a7c50c4c6bfb7ff06b4abdb967b58"
+    },
+    "3d_S5_N96": {
+      "field_sha256": "2b4fb00d25c3eabd1be3cb21ab8226e3dae09a99b5584d416163bf3c9a700255",
+      "receipt_sha256": "3e7c23a2163c0e5daf76d5d02db21653d92fd1083aee10ae3655923200eecc51",
+      "system_sha256": "599461b321e30025aa8add31cf8bd70b3fced709b09159b4efbaa55bc2c91949",
+      "vector_sha256": "3fcf1ac9cd167366f34fdf6eb4e9839c559e53dfa9088408b3e51fd41734e461"
+    },
+    "3d_S6_N12": {
+      "field_sha256": "11d782f78d6844e983c421aa72780ec4045a9deeb966b46bf3bdda7ea38ce825",
+      "receipt_sha256": "58459bc64b506da1ebac08f2cf1ca3283214efc36a09f1b128bb98fb20deac3a",
+      "system_sha256": "4b5db6ec265f30699e56160b451c4f22fbb9f7fc6a16d7d17ec0a84d9eefeb23",
+      "vector_sha256": "1cde87a8ab0163a3052c58e2b3cc54c382d2b9922a8dcb81f6d7d1016158917a"
+    },
+    "3d_S6_N16": {
+      "field_sha256": "ccd505d114fdde3dbf185e9227438ae5314d1463b3595ddca83bb0f16cf4bb44",
+      "receipt_sha256": "70728f5126cd2473f0fa8248e642f1c29408d3d9a45ff532c424c56d1a875bd0",
+      "system_sha256": "884ae1df48c13a2409e2440cc63c07598dc6e47d2b0d42db7b7762f725dd98ea",
+      "vector_sha256": "31d77ec169cbf166cf29aabfa9c85fe28332f4eb1b85dd33fda3e714b9c6e498"
+    },
+    "3d_S6_N24": {
+      "field_sha256": "daa7eb6490c1e8b090f36d3eacdf1ac628431f54f26e9ac4c1c5ccf90357702d",
+      "receipt_sha256": "bb4db6d7ea70195cef3ee2e7fbb99ff469ef9bc6893cfb03dae07cf01861a1eb",
+      "system_sha256": "aaec6103fea509ecd0204b6bded3f68083287ac88b35f302b082fe63c9e92f93",
+      "vector_sha256": "ae5ab1fca73c3184c9fd4097dfc477128d5d22e7aae9b6b9f72232e815c639df"
+    },
+    "3d_S6_N32": {
+      "field_sha256": "414dd7df8a6304d97da570c9a99d04ada8a7ae63d49df7e6d943484fe75c3c19",
+      "receipt_sha256": "7266db3d62e3ae651dff3acde98a6ea2cc2686f3f166b16e1600bf7f1e9a995e",
+      "system_sha256": "d1496bbe454918e48e83b43c23f680c3dcb7cfd4bc21af309ba853dbf68d402e",
+      "vector_sha256": "e6887bb223824ca692a1bec708a7b2093d71d180c3772a654c6ff31910ee46f9"
+    },
+    "3d_S6_N40": {
+      "field_sha256": "d4ed8f50134b9636fd4cf4e0f2db8889fd01cd7fadbf310f237bac8c32f8af8c",
+      "receipt_sha256": "d92312d00324b70b08036b01903d21147156704f1a2a702199cf23b11885706b",
+      "system_sha256": "4575847cc8f1b01558a52b656f119f2514867d2b8a21d205cd8ed70dcd3d0329",
+      "vector_sha256": "929aa3e961b68c77a8e1735af5f9a498e8ef195a3507e3e840f51763b23384b7"
+    },
+    "3d_S6_N48": {
+      "field_sha256": "4101d82060fad5dedbb6cf13dcaa8219f4a3d583fc8fa6be1a57da0dd7b6c17b",
+      "receipt_sha256": "64d28dc0d25659aa7e2d3843963177c99cb5e7639c2fdd104c5691ea0cef47cf",
+      "system_sha256": "dd3f9fe4b378395d5d1ae86d232725b0f2fd7f066e9f4203eea5dbd25130dcbb",
+      "vector_sha256": "bd661a5b09f00583f03d725829eb8ab3ef3514152c77957e123d5620a09cfc93"
+    },
+    "3d_S6_N8": {
+      "field_sha256": "b1200d1a40b655379745447de8a8808e05e972ddaf26d6442072bb8774f1d8bd",
+      "receipt_sha256": "0f31dd20b7444b2689f92712a0f0f90ec8564ce07a2f105545322d9c470f5dfd",
+      "system_sha256": "e7c58114aa18df6ecdbb45dbbc8d845f201d5f8bab38f02ad658f98780a10208",
+      "vector_sha256": "38474328069927947e052edec4339e055af5004922f0b30fd9a6ae950895ce6e"
+    },
+    "3d_S6_N96": {
+      "field_sha256": "c22c3c002bd425d839bcb4c8e7c169e6c6e59750ed09f220e5c433e6842d37b3",
+      "receipt_sha256": "d9d8ae12231a6059936d42ea04e3038b955ca652c3eb9aaa8a5146bfaf610a01",
+      "system_sha256": "3778dc304c675eee42a7eabed2ca6643cbb8c09d4d847016740f53077069490c",
+      "vector_sha256": "626ab9cba874a834ee7b87454669e3f6f8f7861452c416596b6d6efbf6894687"
+    },
+    "3d_S7_N12": {
+      "field_sha256": "6de482508bdf611c6f666c1239ef43530c6cf04d6669da3c2dbd4c8650e2e8b3",
+      "receipt_sha256": "17ee961aa498e5a33659057f1c9ca0bdbe3b2dbaffb72cb75c51c286d89b45a9",
+      "system_sha256": "96f72ca874f9bdb544b5b83977d34b50c3f5c2e3d98fa1466d27bcbcbb7b4bca",
+      "vector_sha256": "e1dd79fdc6928ab0a352d841a01d1f3460146426e924f48e47efb26595bc0189"
+    },
+    "3d_S7_N16": {
+      "field_sha256": "6b526a22d2e00c2a293c6d0b0be0f4b0982f72030e956cde80968c330e1b9313",
+      "receipt_sha256": "a4e1f8886df753464ea7036e5be9d7caa3b2ffb0f673f98960e3a36bb84440f8",
+      "system_sha256": "9eb8b244f3c2802b93e2e4896f20a9e631960fb41ba0f924c58c0cb0be91b94c",
+      "vector_sha256": "000276c204cf81599f81fd1258327ea5782f61da4333a190fa8ed7266b2e855c"
+    },
+    "3d_S7_N24": {
+      "field_sha256": "c3df56786b26c0d1395a755d315694ac2b048cfc914f01fa51eb829e3ea88033",
+      "receipt_sha256": "bd490cbba186c292b1ad33efa63091c20583abcc5190fb62f85435c9dc60123b",
+      "system_sha256": "95066a273dac7da7fcc1e1c2e7901ff2a5c61eacd28d8ed3bb3cc22fbeb5f0c1",
+      "vector_sha256": "d239087c28b03ec2b39a563841abc8b45cf555c6ea93cf1745fa9ec0a922694b"
+    },
+    "3d_S7_N32": {
+      "field_sha256": "733da27f554cb205851dddc37bc7915fba15f9acdb975b2d8c85b7942fd12499",
+      "receipt_sha256": "3d7e9a70e486dcc31f372e3c073ab0b478ad75d979e212573f5a32e4afc838e0",
+      "system_sha256": "7893de5c639f9c9e62e7817bf1528a337530f217942b5024c6d97d1fec721501",
+      "vector_sha256": "1fa477abc852700e9f2dd21e4d0a8f4438e7c1a2965af24f4776e1048558a96d"
+    },
+    "3d_S7_N40": {
+      "field_sha256": "44cfc36983e77465a7f52de97f3bd8bac0b15ab3d8c4cd6f38a151fb9581820e",
+      "receipt_sha256": "39527b1673e077d529cb077ad289db915d60010bc87fca80fc2cea19cf76396f",
+      "system_sha256": "ce49df79e1e31727af63d5880283638b64ad74708a527b161f01588d542da08b",
+      "vector_sha256": "ccb9509c26a560d02d0797b8134885beb58596314a564c21b724dbfe8c088307"
+    },
+    "3d_S7_N48": {
+      "field_sha256": "28d733c4feca0c5f3dbf63c84c1e889761d589a6e2de18b2a8b5222ab5149815",
+      "receipt_sha256": "c65f13fbd5fddfb8c0f66d7bed34021b4213a71f75baf04c6dc784c330451c91",
+      "system_sha256": "1c8ba452940bc467cc78c9218d5097b15983ce40c67e726d768ae80e145375a6",
+      "vector_sha256": "5b273e1d060d0224cd790cf3a5934264c317a95495924c961edf02c8b9a6274d"
+    },
+    "3d_S7_N8": {
+      "field_sha256": "91b34af61f4a654359e05f71e23eb69c274999d1958a14cb7be61de30d9d33b9",
+      "receipt_sha256": "3298ddfd1b088d375f042f82a08ea579e36ec115beccbb45dcc1e2239dca2707",
+      "system_sha256": "b9c14c488e2f27b8b7e360805b61fb9988fbd71ec6f4b566da2e4ea9ca264299",
+      "vector_sha256": "4050ec6b2295b81d2036ec85565fbfa74d8e8ccd0c69c6f758c709cb1cb01f0f"
+    },
+    "3d_S7_N96": {
+      "field_sha256": "2cf03bebf405c76069aa768f93cff74f4b41845c65e70283941dd91b85ba613b",
+      "receipt_sha256": "b1435764061c7ad212870c5e9833b46b45e040341427276bcbf26911f53a7604",
+      "system_sha256": "d5d4da6160045aedfdb1ebd7e4584e75903a0d50b371125e0e650be23cbd7b56",
+      "vector_sha256": "24060d64613065f1b01a9a273de17b9cbfcf59eb87c790461de8bf7cd5e82d07"
+    },
+    "3d_S8_N12": {
+      "field_sha256": "5fd719e88a88158c71c37290ad94e90f1fdd695ac4681f84d7298ab45faf2a43",
+      "receipt_sha256": "5196dd6b4f19ee2588b53f47e900d483566c04723c8509c08be1f9161bc09ba4",
+      "system_sha256": "da096fe763181e453453be87d804273b515da748da052f999b39e424183522c8",
+      "vector_sha256": "798db538dad692d77ca14b5fd7182f87e1af88992bec6ce4ec008c7c267b40ca"
+    },
+    "3d_S8_N16": {
+      "field_sha256": "e41cd51b1662edb9a52c94e2f01f7d337380b393533eaf1ca22e0b28df2290c5",
+      "receipt_sha256": "dcd3be907966e24679660bcc960aa07e99d4151de2a2fe21f7c3459e9eec12bd",
+      "system_sha256": "228e224e04c53af24f184ac9a69dcbb635ab0f66b2a723feb792bbecf934cd12",
+      "vector_sha256": "9acc59b1a426740fd1d4e1a9872a89e46ae7958aa8192711c7d557e1a8d4f097"
+    },
+    "3d_S8_N24": {
+      "field_sha256": "2ecd19f8a5e2a84a55923e345928c98ebf4400156fc8ab70221c2325bd4ff9f6",
+      "receipt_sha256": "b5dd99a8cd4dcc80975518362519e44c9e50bae66fbadd55362a73ff651ee6fa",
+      "system_sha256": "87ed6c02efa5ddfae514b46db9b8944f336913abd9e43050d22f78b32f1e5edb",
+      "vector_sha256": "35012e20bb069fe381b03abd4735b55d8fae98ffba2627ed517f3335f6d889f4"
+    },
+    "3d_S8_N32": {
+      "field_sha256": "16329f415ab4cfac265e329601fd8f1cab9f681f79ca79d754660422ee156189",
+      "receipt_sha256": "642710c00619eb974983224b0fe73585db9ba95aadb94b1de313b5c814cdc618",
+      "system_sha256": "b7153388817ed648eeb7cdb979bfc61a7be732eea8ad7602b4226a11221f2794",
+      "vector_sha256": "87946a5fbdb54dc7461e96f94855d3b919782fc714042063c9ecf5b084f4a5ee"
+    },
+    "3d_S8_N40": {
+      "field_sha256": "f215881c1d5d409de87df35d6b053a5c9ae80bee80489671e2b7e4b54b96b1c4",
+      "receipt_sha256": "d977a6c812cc834b20fdf36f9f608db7f268919911802a38aea62ef26dc1e764",
+      "system_sha256": "be46e0788f9cb3f61476fd5f6a695ce843af487c13a532e9b942d16b1e01580a",
+      "vector_sha256": "ad710ded0c0ceca9e98d8d98474501f3e02f0d0d4974101d2ee6a4137c550009"
+    },
+    "3d_S8_N48": {
+      "field_sha256": "91c055b7369acf6bbd77128ef3e003258f651d146aea23d1ba5f78da1ccc1701",
+      "receipt_sha256": "4b4c82f8e136ed7a11a861826db237962a46e138c839721ecc4f676481726980",
+      "system_sha256": "d7adedd57cd2300e32e071ebf0781afdc2d389d570ae8adbfe3344998e9133bd",
+      "vector_sha256": "16349d70c789584b0b41a7598a154fb050aee96d136748c094413937054e67ea"
+    },
+    "3d_S8_N8": {
+      "field_sha256": "81be38dbcebe0294cd3d406dfd4bf73f44c4a96e2a2708042c20dc87aaf90124",
+      "receipt_sha256": "2b5072dbcabfb1fc400770863c7d8e301c1030c5aa801316a0a68d1a48645940",
+      "system_sha256": "01427a3468ae84afffa4c00b8773750c036edfe65baafde3a67dd7aae876e73e",
+      "vector_sha256": "f51e83adaf5fd6cc2b4410a8a52109ec32b7189f643108cac604758876a3982e"
+    },
+    "3d_S8_N96": {
+      "field_sha256": "5e4d79398e9846bc96bddac1469678989c68aa98f01c0d56e82f376a13fcc808",
+      "receipt_sha256": "9d5d3cf3da525c7df120105d4eb8cfdde563ab6b18d562870c8b57e47c66c6bc",
+      "system_sha256": "6d39adadc302b575216e287552c8188f7e3dc65e86bdfae11b8d5a0f82875aa6",
+      "vector_sha256": "a014a86f5daf8d7954e3d28b341ba8261a2ec50e399d3c7d5870efa27416662b"
+    },
+    "3d_S9_N12": {
+      "field_sha256": "98a73fd034ce3bc8778f743f317e74949d9e5f7cb333bbb992cf40770372bdef",
+      "receipt_sha256": "068fe1cd4e96e8bfc4b66f17b8131b58de15fb29c37ffe4224d2ed95fed08928",
+      "system_sha256": "517ed8e765539a97623b0537f0987c69fa7013910ede062896c792f2f446832a",
+      "vector_sha256": "fedd3f0b029fe3bfc2c1722c553fa74e672c4a7683a0c2ed6c793a3024839f05"
+    },
+    "3d_S9_N16": {
+      "field_sha256": "a1cfe7cb60c0edab279c436ba138d7028ce10770148cd48a0514f39359df05f2",
+      "receipt_sha256": "ec0a2676ab2f58838f179c00d5224caefb026b1ad273854a1fd98603177716ff",
+      "system_sha256": "6e1a6b3b6871a3085936ed5116228b7539ee055b8b007860ac3272241e07d0b4",
+      "vector_sha256": "7530186e3dc903b5836d886befe2609a5753c2990fe897775b47db213ecf30e7"
+    },
+    "3d_S9_N24": {
+      "field_sha256": "35a27a2bfb839f24ec3ee926b29b6c5bacf12cf54d8febd68e2b10e1b870d2a3",
+      "receipt_sha256": "f4898b1471a82dbc2317464c8cc9b2c2717dbc52973a9ea971c17cf25a4cb4f5",
+      "system_sha256": "2f11f3d84ff1061e7dd9d161316ddc8fc262a0e5f054b3119f20b2eb7bf60226",
+      "vector_sha256": "20853998b01f2bfb707583f67b8d14c1283a638c3ca3f0ac6d8a84dfd3f3fb61"
+    },
+    "3d_S9_N32": {
+      "field_sha256": "21bbf605dee91d527a7d0abd63c4fa18ddac0750a678586f1d2df0be4cf711f9",
+      "receipt_sha256": "c7861601807a96963d7eb9b0eb79d26fa485842f0d38cafef9279d055e9d5775",
+      "system_sha256": "bbd389003e653b35127740ad52037986d6f668a9cc273061c12a5019381ccf6d",
+      "vector_sha256": "87c01a791539a07679c262a2a0a8317d0ea8a8c7a97b498d9130765c19e70377"
+    },
+    "3d_S9_N40": {
+      "field_sha256": "e3907699ef86c786f38b3a7febbf1a47be32c46b023b3e06b318c13bc9c6cc02",
+      "receipt_sha256": "fa4004570a13bc069d920c3369641cbafec7051a9bcc6a19b9289b5d9f3f0e6b",
+      "system_sha256": "4a78e88ef0be1cfe9b80e1d18b3078332e41d3e5c04032c1da7f10aba3f4fd07",
+      "vector_sha256": "4eab1a83b0aa2d836a26578b17ac8cf977e71c923ae0e4861e3539998b065ac5"
+    },
+    "3d_S9_N48": {
+      "field_sha256": "a003e8b662f2dc86e3e0bbbe8884840a120d4589e5355453e57aa523f5778fd3",
+      "receipt_sha256": "e69152522a17177246fcbfa11cf6e3a5311294640f6be1042e1dd1a338fc5831",
+      "system_sha256": "e5137f1fae89f8f2fe525732b529e204c7a2399cfc3cf27754a180cdc1e65a15",
+      "vector_sha256": "4b8af124c59dfabde6fcfc48d17ed110abe6a8cad36fb283483af02531a7f89d"
+    },
+    "3d_S9_N8": {
+      "field_sha256": "b6894d87afa3139ad8ab6d77a48b0a10216b9ea4cbbdabd7e3274b05d79b0189",
+      "receipt_sha256": "970738b71efe215e3893299efe9bc11e23a9be09e71b39a8bde5e5944de30279",
+      "system_sha256": "d27173852774088ef19b32a445ebcd74c529ca4b257582e3ca361ca7917cdf6b",
+      "vector_sha256": "74433b78603082fbc335c58468419ea2e5bab20dbb17ab9a01a1d98d676bf981"
+    },
+    "3d_S9_N96": {
+      "field_sha256": "78e959ed38fabb687099036cd9fbbed005cd95549020b68a311ce664eba2fca6",
+      "receipt_sha256": "6a3bf95fa58cc596536bfdbcd922a718aa45fe2f543a2b27e4b78e7cc680c4b7",
+      "system_sha256": "d9bf4f310196f854ac927cac0207471e30fd103d4682c8b3cda1254a32b52883",
+      "vector_sha256": "558f6dc9f968d847a61e0b72e7cd79ced55b5d756369a927f4226aa1e5004290"
+    }
+  },
+  "schedule": [
+    {
+      "id": "S7_N48_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S6_N40_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S5_N48_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S3_N12_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S7_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S7_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S1_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S5_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S8_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S1_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S1_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S5_N8_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S4_N40_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S3_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S3_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S3_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S4_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S4_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S9_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S4_N12_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S4_N48_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S1_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S4_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N32_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S2_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S5_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S7_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S2_N16_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S2_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S7_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S8_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S9_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S9_N40_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S7_N40_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S1_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S2_N48_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S9_N48_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S9_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S7_N12_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S2_N24_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S2_N8_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S8_N48_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S8_N40_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S4_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S1_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S9_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S9_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S5_N96_R1",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S3_N96_R1",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S1_N48_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S4_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N96_R1",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S5_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S6_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S3_N40_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S5_N40_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S8_N12_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S3_N48_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S6_N24_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S7_N24_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S7"
+    },
+    {
+      "id": "S5_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S5"
+    },
+    {
+      "id": "S6_N48_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N24_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S2_N32_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S8_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S6_N16_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S6_N8_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 1,
+      "specimen": "S6"
+    },
+    {
+      "id": "S2_N40_R1",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S2"
+    },
+    {
+      "id": "S1_N40_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 1,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N32_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 1,
+      "specimen": "S3"
+    },
+    {
+      "id": "S8_N16_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S8"
+    },
+    {
+      "id": "S9_N16_R1",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 1,
+      "specimen": "S9"
+    },
+    {
+      "id": "S6_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S3_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S2_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S3_N32_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S9_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S8_N40_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S7_N24_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S4_N48_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S7_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S4_N40_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N32_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S7_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S2_N48_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S9_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S3_N48_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S7_N40_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S3_N96_R2",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S8_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S5_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S4_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S9_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S1_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S5_N8_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S5_N96_R2",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S2_N16_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S3_N12_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S2_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S1_N48_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S5_N40_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S7_N12_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S1_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S1_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S5_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S5_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S1_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S2_N8_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S7_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S3_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S1_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S8_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S6_N24_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S1_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S2_N40_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S4_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S9_N48_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S5_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S6_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S3_N40_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S3"
+    },
+    {
+      "id": "S5_N48_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S5"
+    },
+    {
+      "id": "S1_N40_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S1"
+    },
+    {
+      "id": "S2_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S7_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S2_N24_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S2"
+    },
+    {
+      "id": "S9_N40_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S6_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N16_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S8_N48_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S4_N32_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N40_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S9_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S7_N48_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S7"
+    },
+    {
+      "id": "S9_N16_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S4_N12_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S9_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S9"
+    },
+    {
+      "id": "S4_N96_R2",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S4_N16_R2",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 2,
+      "specimen": "S4"
+    },
+    {
+      "id": "S8_N24_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S6_N12_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S6_N48_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 2,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N8_R2",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 2,
+      "specimen": "S8"
+    },
+    {
+      "id": "S2_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S9_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S9_N40_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S1_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S2_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S8_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S3_N12_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S5_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S2_N40_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S7_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S6_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N16_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S7_N24_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S4_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S5_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S2_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S4_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S8_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S7_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S8_N48_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S6_N24_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S6_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S3_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S7_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S5_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S6_N32_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S6_N48_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S1_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S5_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S9_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S7_N12_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S4_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S6_N40_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S4_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S8_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S9_N48_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S2_N24_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S9_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S5_N8_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S6_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S6"
+    },
+    {
+      "id": "S5_N96_R3",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S8_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S1_N40_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S7_N48_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S5_N40_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S2_N16_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S4_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S7_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S7"
+    },
+    {
+      "id": "S4_N48_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S1_N32_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S1_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S1_N48_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N32_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 32,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S9_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S9_N16_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S4_N12_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S4_N40_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S4"
+    },
+    {
+      "id": "S1_N16_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 16,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N48_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S2_N8_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S1_N96_R3",
+      "methods": [
+        "pcg",
+        "fixed10"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S1"
+    },
+    {
+      "id": "S3_N40_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S8_N40_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S9_N12_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 12,
+      "repeat": 3,
+      "specimen": "S9"
+    },
+    {
+      "id": "S3_N24_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 24,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S3_N96_R3",
+      "methods": [
+        "fixed10",
+        "pcg"
+      ],
+      "n": 96,
+      "repeat": 3,
+      "specimen": "S3"
+    },
+    {
+      "id": "S8_N8_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 8,
+      "repeat": 3,
+      "specimen": "S8"
+    },
+    {
+      "id": "S2_N48_R3",
+      "methods": [
+        "direct",
+        "pcg"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S2"
+    },
+    {
+      "id": "S5_N48_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 48,
+      "repeat": 3,
+      "specimen": "S5"
+    },
+    {
+      "id": "S7_N40_R3",
+      "methods": [
+        "pcg",
+        "direct"
+      ],
+      "n": 40,
+      "repeat": 3,
+      "specimen": "S7"
+    }
+  ],
+  "source_commit": "c11bdf3c0328a2f35d84c97c63387a74bf6a0225",
+  "target": 2.5e-06
+}
