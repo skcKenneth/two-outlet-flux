@@ -17,7 +17,9 @@ python reproduce.py --output results
 | --- | --- |
 | `results/summary.json` | Time ratios, reversal intervals, qualification counts and stopping iterations |
 | `results/cases.csv` | Per-specimen three-repeat timing comparisons |
-| `results/checkpoints.csv` and `checkpoints.pdf` | Recorded residual checks and the manuscript figure |
+| `results/checkpoints.csv` | Recorded residual checks at each tested iteration |
+| `results/geometry.pdf` and `results/crossover.pdf` | S1 material section and outlet supports; cold times and per-specimen crossover ratios |
+| `results/checkpoints.pdf` and `results/overhead.pdf` | Stopping histories; 96³ certification overhead and paired stopping steps by rock |
 | `results/attempts.csv` | Timing and qualification of every scheduled method call |
 | `results/adjoint_comparison.json` and `adjoint_specimens.csv` | Earlier dual-weighted measurements reported for comparison |
 
@@ -44,7 +46,7 @@ with threadpool_limits(limits=1):
 print(run["iterations"], run["delivered"], run["upper_bounds"])
 ```
 
-To repeat the timed schedule, download the original archives `S1.7z` through `S9.7z` into one directory. Each archive and its decompressed voxel array are checked before use. Install a 7z-capable libarchive `bsdtar` (Windows `tar` is also supported). Start from a clean checkout of `v6-final`. Use a new output directory for each run.
+To repeat the timed schedule, download the original archives `S1.7z` through `S9.7z` into one directory. Each archive and its decompressed voxel array are checked before use. Install a 7z-capable libarchive `bsdtar` (Windows `tar` is also supported). Start from a clean checkout of `v6.1-final`. Use a new output directory for each run.
 
 ```sh
 python -m round7.residual_study prepare --output fresh --sources path/to/archives

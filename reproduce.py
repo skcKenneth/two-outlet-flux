@@ -1,4 +1,4 @@
-"""Rebuild the final comparison and figure from the archived cold solves."""
+"""Rebuild the final comparisons and four paper figures from the study inputs."""
 import argparse
 import csv
 from collections import Counter, defaultdict
@@ -8,7 +8,10 @@ from pathlib import Path
 from statistics import median
 from zipfile import ZipFile
 
-from round7.checkpoint_figure import make_figure
+from round7.checkpoint_figure import make_figure as plot_checkpoints
+from round7.crossover_figure import make_figure as plot_crossover
+from round7.geometry_figure import make_figure as plot_geometry
+from round7.overhead_figure import make_figure as plot_overhead
 from round7.residual_study import replay
 
 
@@ -71,7 +74,10 @@ def rebuild(out):
     out.mkdir(parents=True, exist_ok=True)
     report = replay(bundle, out)
     earlier_comparison(out)
-    make_figure(out / "checkpoints.csv", out / "checkpoints.pdf")
+    plot_geometry(out / "geometry.pdf")
+    plot_crossover(out / "cases.csv", out / "adjoint_specimens.csv", out / "crossover.pdf")
+    plot_checkpoints(out / "checkpoints.csv", out / "checkpoints.pdf")
+    plot_overhead(out / "cases.csv", out / "overhead.pdf")
     return report
 
 
