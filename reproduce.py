@@ -1,7 +1,7 @@
 """Rebuild the final comparison and figure from the archived cold solves."""
 import argparse
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ from round7.residual_study import replay
 
 
 HERE = Path(__file__).resolve().parent / "round7"
-COMPARATOR_SHA256 = "c019e8fe7a4cc9df1d0d33b43098c9e5f47bde5017289d7df9fbd205d1e9219e"
+COMPARATOR_SHA256 = "552c071610c5d9e08dd9415c23f1e01261079ee6d2f55380801c471c2f50dfb0"
 
 
 def earlier_comparison(out):
@@ -31,7 +31,7 @@ def earlier_comparison(out):
     cells, by_grid = [], []
     for n in (16, 24, 32, 40, 96):
         other = "fixed10" if n == 96 else "dual_direct"
-        ratios, costs = [], defaultdict(list)
+        ratios, costs, steps = [], defaultdict(list), Counter()
         for i in range(1, 10):
             specimen = f"S{i}"
             arm = groups[n, specimen, "dual_pcg"]
@@ -44,13 +44,15 @@ def earlier_comparison(out):
             ratios.append(ratio)
             costs["dual_pcg_seconds"].append(top)
             costs["comparator_seconds"].append(base)
+            steps.update(int(r["iterations"]) for r in arm.values() if r["iterations"])
             for name in ("setup_seconds", "primal_seconds", "adjoint_seconds", "monitor_seconds"):
                 if all(r[name] for r in arm.values()):
                     costs[name].append(median(float(r[name]) for r in arm.values()))
             cells.append((n, specimen, other, top, base, ratio))
         by_grid.append(dict(n=n, comparator=other, pairs=len(ratios),
                             median_ratio=median(ratios), min_ratio=min(ratios),
-                            max_ratio=max(ratios), **{k: median(v) for k,v in costs.items()}))
+                            max_ratio=max(ratios), dual_pcg_steps=dict(sorted(steps.items())),
+                            **{k: median(v) for k,v in costs.items()}))
     with (out / "adjoint_specimens.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("n", "specimen", "comparator", "dual_pcg_seconds", "comparator_seconds", "ratio"))

@@ -2,6 +2,8 @@
 
 This companion contains the measurements and solver code for nine sandstone volumes. Each certified method starts from fresh matrix assembly and returns two outlet fluxes, each with an absolute algebraic error bound of at most 0.0000025 for the stored FP64 system. The residual-only check uses a finite-volume maximum principle and a rounding allowance. It requires no adjoint solves.
 
+All 432 cold solves passed independent scoring. Certified PCG took 1.36 times the certified Cholesky time at 24³ and 0.66 times at 32³. All nine rocks changed winner between those two grids. At 96³ certified PCG stopped at checkpoint 20 on every rock. Fixed-tolerance PCG stopped at steps 15–17. The median paired cost of certification was 11.4% above the fixed control, with specimen ratios from 0.988 to 1.297.
+
 ## Rebuild the paper results
 
 Use Python 3.12 in a clean environment and run the following from the repository root.
@@ -27,6 +29,19 @@ The small manufactured checks exercise the exact uniform-grid outlet flux, round
 
 ```sh
 python -m round7.check_residual
+```
+
+For one sandstone solve without downloading the nine image archives, the repository includes the 48³ conductivity field from S1.
+
+```python
+from threadpoolctl import threadpool_limits
+from round7.residual_numerics import cold
+from solver.inputs import volume_field
+
+_, field = volume_field(None, 48)
+with threadpool_limits(limits=1):
+    _, _, run = cold(field, "pcg")
+print(run["iterations"], run["delivered"], run["upper_bounds"])
 ```
 
 To repeat the timed schedule, download the original archives `S1.7z` through `S9.7z` into one directory. Each archive and its decompressed voxel array are checked before use. Install a 7z-capable libarchive `bsdtar` (Windows `tar` is also supported). Start from a clean checkout of `v6-final`. Use a new output directory for each run.
