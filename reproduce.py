@@ -6,21 +6,11 @@ import hashlib
 import json
 from pathlib import Path
 from statistics import median
-from zipfile import ZipFile
-
-from round7.checkpoint_figure import make_figure as plot_checkpoints
-from round7.crossover_figure import make_figure as plot_crossover
-from round7.geometry_figure import make_figure as plot_geometry
-from round7.overhead_figure import make_figure as plot_overhead
-from round7.residual_study import replay
-
-
-HERE = Path(__file__).resolve().parent / "round7"
-COMPARATOR_SHA256 = "552c071610c5d9e08dd9415c23f1e01261079ee6d2f55380801c471c2f50dfb0"
+from study.provenance import COMPARATOR_SHA256, DATA, verify_published_inputs
 
 
 def earlier_comparison(out):
-    path = HERE / "adjoint_comparators.csv"
+    path = DATA / "adjoint_comparators.csv"
     if hashlib.sha256(path.read_bytes()).hexdigest() != COMPARATOR_SHA256:
         raise ValueError("The earlier measurement extract differs from the published input")
     groups = defaultdict(dict)
@@ -65,24 +55,29 @@ def earlier_comparison(out):
 
 
 def rebuild(out):
-    bundle = HERE / "evidence/residual.zip"
-    manifest = (HERE / "registration.sha256").read_text(encoding="ascii").split()
-    with ZipFile(bundle) as z:
-        frozen = z.read("registration.json")
-    if manifest != [hashlib.sha256(frozen).hexdigest(), "registration.json"]:
-        raise ValueError("The measurements do not use the registration published before timing")
+    from figures import checkpoints, crossover, geometry, overhead
+    from study.runner import replay
+
+    verify_published_inputs()
     out.mkdir(parents=True, exist_ok=True)
-    report = replay(bundle, out)
+    report = replay(DATA / "measurements.zip", out)
     earlier_comparison(out)
-    plot_geometry(out / "geometry.pdf")
-    plot_crossover(out / "cases.csv", out / "adjoint_specimens.csv", out / "crossover.pdf")
-    plot_checkpoints(out / "checkpoints.csv", out / "checkpoints.pdf")
-    plot_overhead(out / "cases.csv", out / "overhead.pdf")
+    geometry.make_figure(out / "geometry.pdf")
+    crossover.make_figure(out / "cases.csv", out / "adjoint_specimens.csv", out / "crossover.pdf")
+    checkpoints.make_figure(out / "checkpoints.csv", out / "checkpoints.pdf")
+    overhead.make_figure(out / "cases.csv", out / "overhead.pdf")
     return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results"))
-    report = rebuild(parser.parse_args().output)
-    print(f"{report['slots']} enrolled solves, {report['qualification']}; brackets {report['brackets']}")
+    parser.add_argument("--output", type=Path, default=Path("results"), help="destination for tables and figures")
+    parser.add_argument("--verify", action="store_true", help="check study inputs and source hashes without writing outputs")
+    args = parser.parse_args()
+    if args.verify:
+        registration = verify_published_inputs()
+        count = sum(len(pair["methods"]) for pair in registration["schedule"])
+        print(f"Verified the published archive, {count} registered solves, source hashes and comparator data.")
+    else:
+        report = rebuild(args.output)
+        print(f"{report['slots']} enrolled solves, {report['qualification']}; brackets {report['brackets']}")

@@ -5,7 +5,7 @@ from fractions import Fraction
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from round7.residual_numerics import cold, harmonic_norm_bound
+from study.numerics import cold, harmonic_norm_bound
 from solver import certificate, fv, policies
 
 

@@ -17,8 +17,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from round5 import crossover
-from round6.equal_assurance import reference_files, save_csv, scheduler_lock, utc
+from study import support
+from study.provenance import DATA, validate_registration_sources
+from study.support import save_csv, scheduler_lock, utc
 
 GRIDS = (8, 12, 16, 24, 32, 40, 48, 96)
 ROCKS = tuple(f"S{i}" for i in range(1, 10))
@@ -46,23 +47,24 @@ def schedule():
 
 
 def code_hashes():
-    files = ["round7/" + name for name in ("RESIDUAL_PROTOCOL.md", "residual_study.py", "residual_numerics.py")]
-    files += ["round5/crossover.py", "round5/crossover_numerics.py", "round6/equal_assurance.py"]
-    files += ["solver/" + name for name in (*crossover.KERNEL_FILES, "monitor.py")]
-    return {name: crossover.sha(ROOT / name) for name in files}
+    files = [HERE / name for name in ("PROTOCOL.md", "runner.py", "support.py", "provenance.py",
+                                      "reference.py", "numerics.py")]
+    files += [ROOT / "solver" / name for name in ("certificate.py", "direct.py", "fixed.py",
+              "fv.py", "inputs.py", "policies.py", "reference.py", "sources.json", "monitor.py")]
+    return {path.relative_to(ROOT).as_posix(): support.sha(path) for path in files}
 
 
 def prepare(sources, refs):
     """Validate or generate independent references before freezing the measurement."""
     import pyamg
     from threadpoolctl import threadpool_limits
-    from round5.crossover_numerics import field_from_archive
+    from study.reference import reference_files, field_from_archive
     from solver.fv import assemble
     with threadpool_limits(limits=1):
         for n in GRIDS:
             for s in ROCKS:
                 group = dict(n=n, specimen=s)
-                field = field_from_archive(sources / (s + ".7z"), 3, n)
+                field = field_from_archive(sources / (s + ".7z"), n)
                 _, _, ids = reference_files(refs, {}, group, field)
                 if ids["system_sha256"] != assemble(field).signature():
                     raise ValueError(f"Reference operator differs on {s} at {n}")
@@ -75,36 +77,36 @@ def freeze(out, refs, commit):
         for s in ROCKS:
             key = f"3d_{s}_N{n}"
             receipt = refs / (key + ".json")
-            ref = crossover.read(receipt)
-            vector = crossover.sha(refs / (key + ".npy"))
+            ref = support.read(receipt)
+            vector = support.sha(refs / (key + ".npy"))
             if vector != ref["vector_sha256"]:
                 raise ValueError("Mismatched independent reference " + key)
-            inputs[key] = dict(receipt_sha256=crossover.sha(receipt), vector_sha256=vector,
+            inputs[key] = dict(receipt_sha256=support.sha(receipt), vector_sha256=vector,
                                field_sha256=ref["field_sha256"], system_sha256=ref["system_sha256"])
     reg = dict(schedule=schedule(), frozen_utc=utc(), source_commit=commit, code=code_hashes(),
-               environment=crossover.environment(), reference_inputs=inputs, target=TARGET,
+               environment=support.environment(), reference_inputs=inputs, target=TARGET,
                limits=dict(threads=1, worker_seconds=300, total_worker_seconds=2700, rss_bytes=10*2**30))
-    crossover.write_new(out / "registration.json", reg)
-    print("Registration", crossover.sha(out / "registration.json"), flush=True)
+    support.write_new(out / "registration.json", reg)
+    print("Registration", support.sha(out / "registration.json"), flush=True)
 
 
 def worker(out, sources, refs, group, reg, rid):
     import pyamg
     from threadpoolctl import threadpool_limits
-    from round5.crossover_numerics import field_from_archive, offline_score
-    from round7.residual_numerics import cold
+    from study.reference import reference_files, field_from_archive, offline_score
+    from study.numerics import cold
     from solver.fv import array_hash
     with threadpool_limits(limits=1):
-        pools = crossover.pool_record()
+        pools = support.pool_record()
         if any(p["threads"] != 1 for p in pools if p["api"] in ("mkl", "openblas")):
             raise RuntimeError("A native pool failed to take the one-thread limit")
-        field = field_from_archive(sources / (group["specimen"] + ".7z"), 3, group["n"])
+        field = field_from_archive(sources / (group["specimen"] + ".7z"), group["n"])
         xref, ref, ids = reference_files(refs, reg["reference_inputs"], group, field)
         common = dict(group=group["id"], registration=rid, pools=pools, **ids)
         for method in group["methods"]:
             name = group["id"] + "_" + method + ".json"
             row = dict(method=method, **common)
-            crossover.write_new(out / "started" / name, dict(**row, started_utc=utc()))
+            support.write_new(out / "started" / name, dict(**row, started_utc=utc()))
             start = time.perf_counter()
             try:
                 system, x, result = cold(field, method, TARGET)
@@ -121,7 +123,7 @@ def worker(out, sources, refs, group, reg, rid):
             except (MemoryError, ValueError, RuntimeError, ArithmeticError) as error:
                 row.update(status="error", error=type(error).__name__, detail=str(error))
             row["attempt_seconds"] = time.perf_counter() - start
-            crossover.write_new(out / "raw" / name, row)
+            support.write_new(out / "raw" / name, row)
 
 
 def supervise(out, sources, refs, group, rid, limits, remaining):
@@ -130,22 +132,22 @@ def supervise(out, sources, refs, group, rid, limits, remaining):
     base = out / "monitor" / group["id"]
     end, start, pidfile = [base.with_suffix(s) for s in (".json", ".start.json", ".pid.json")]
     if end.exists():
-        row = crossover.read(end)
+        row = support.read(end)
         if row["registration"] != rid:
             raise ValueError("Mixed worker registrations")
         return row["wall_seconds"]
     cap = min(remaining, limits["worker_seconds"])
     if start.exists():
         if pidfile.exists():
-            pid = crossover.read(pidfile)
+            pid = support.read(pidfile)
             with suppress(psutil.NoSuchProcess):
                 if psutil.Process(pid["pid"]).create_time() == pid["created"]:
                     raise RuntimeError("An earlier worker is active on this matched pair")
-        elapsed, status, peak = crossover.read(start)["limit"], "interrupted", None
+        elapsed, status, peak = support.read(start)["limit"], "interrupted", None
     elif cap <= 0:
         elapsed, status, peak = 0., "budget_censored", None
     else:
-        crossover.write_new(start, dict(utc=utc(), limit=cap, registration=rid))
+        support.write_new(start, dict(utc=utc(), limit=cap, registration=rid))
         env = dict(os.environ, **{name: "1" for name in THREAD_VARS})
         env.update(MKL_DYNAMIC="FALSE", OMP_DYNAMIC="FALSE", PYTHONDONTWRITEBYTECODE="1")
         env.pop("MKL_THREADING_LAYER", None)
@@ -156,7 +158,7 @@ def supervise(out, sources, refs, group, rid, limits, remaining):
         children = set()
         peak, status = 0, "OK"
         try:
-            crossover.write_new(pidfile, dict(pid=proc.pid, created=proc.create_time()))
+            support.write_new(pidfile, dict(pid=proc.pid, created=proc.create_time()))
             while proc.poll() is None:
                 with suppress(psutil.NoSuchProcess):
                     children.update(proc.children(recursive=True))
@@ -175,15 +177,15 @@ def supervise(out, sources, refs, group, rid, limits, remaining):
             if proc.poll() is None:
                 _stop(proc, children)
         elapsed = time.perf_counter() - tick
-    crossover.write_new(end, dict(group=group["id"], registration=rid, status=status,
+    support.write_new(end, dict(group=group["id"], registration=rid, status=status,
                                   peak_rss_bytes=peak, wall_seconds=elapsed, ended_utc=utc()))
     return elapsed
 
 
 def run(out, sources, refs):
-    reg = crossover.read(out / "registration.json")
-    rid = crossover.sha(out / "registration.json")
-    if reg["code"] != code_hashes() or reg["environment"] != crossover.environment() or reg["schedule"] != schedule():
+    reg = support.read(out / "registration.json")
+    rid = support.sha(out / "registration.json")
+    if reg["code"] != code_hashes() or reg["environment"] != support.environment() or reg["schedule"] != schedule():
         raise ValueError("Frozen code, environment or schedule changed")
     with scheduler_lock(out):
         charged = 0.
@@ -227,7 +229,8 @@ def verdict(row):
 
 
 def analyze(reg, rid, rows, workers, dest):
-    if reg["schedule"] != schedule() or reg["code"] != code_hashes() or reg["target"] != TARGET:
+    validate_registration_sources(reg, rid, code_hashes())
+    if reg["schedule"] != schedule() or reg["target"] != TARGET:
         raise ValueError("Evidence disagrees with registered study")
     if [g["id"] for g in reg["schedule"]] != [w["group"] for w in workers] or any(w["registration"] != rid for w in workers):
         raise ValueError("Incomplete worker inventory")
@@ -316,16 +319,16 @@ def replay(bundle, dest):
 
 def export(out, bundle):
     regfile = out/"registration.json"
-    reg, rid = crossover.read(regfile), crossover.sha(regfile)
+    reg, rid = support.read(regfile), support.sha(regfile)
     rows, workers = [], []
     for g in reg["schedule"]:
-        w = crossover.read(out/"monitor"/(g["id"]+".json"))
+        w = support.read(out/"monitor"/(g["id"]+".json"))
         workers.append(w)
         for method in g["methods"]:
             name = g["id"] + "_" + method + ".json"
             path = out/"raw"/name
             if path.exists():
-                row = crossover.read(path)
+                row = support.read(path)
             elif w["status"] == "OK":
                 raise ValueError("Completed worker lost a result: " + name)
             else:
@@ -349,8 +352,8 @@ def export(out, bundle):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=("prepare","freeze","run","worker","export","replay"))
-    p.add_argument("--output",type=Path,default=HERE/"results")
-    p.add_argument("--bundle",type=Path,default=HERE/"evidence/residual.zip")
+    p.add_argument("--output",type=Path,default=Path("results"))
+    p.add_argument("--bundle",type=Path,default=None)
     p.add_argument("--sources",type=Path)
     p.add_argument("--references",type=Path)
     p.add_argument("--group")
@@ -368,13 +371,13 @@ def main():
     elif a.action=="run":
         run(out,a.sources.resolve(),refs)
     elif a.action=="worker":
-        reg = crossover.read(out/"registration.json")
+        reg = support.read(out/"registration.json")
         group = next(g for g in reg["schedule"] if g["id"]==a.group)
-        worker(out,a.sources.resolve(),refs,group,reg,crossover.sha(out/"registration.json"))
+        worker(out,a.sources.resolve(),refs,group,reg,support.sha(out/"registration.json"))
     elif a.action=="export":
-        export(out,a.bundle)
+        export(out, a.bundle or out / "measurements.zip")
     else:
-        replay(a.bundle,out)
+        replay(a.bundle or DATA / "measurements.zip", out)
 
 
 if __name__=="__main__":
