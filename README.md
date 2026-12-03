@@ -1,6 +1,6 @@
 # Two outlet fluxes in diffusion solves
 
-Computation for *When Is It Cheaper to Certify Two Outlet Fluxes Than to Solve Directly?* (V3, 2 December 2026). The paper compares the cost of delivering two outlet fluxes for a finite-volume diffusion system with the cost of certifying both to an absolute algebraic error of 0.0000025.
+Computations for *The Cost of Certifying Two Outlet Fluxes in Diffusion Solves*. The comparison measures how long each solver takes to deliver two fluxes of the same finite-volume system. The main absolute algebraic error budget is 0.0000025 per outlet. The December follow-up varies the budget, grid size, thread setting and method for computing the two adjoints.
 
 ## Rebuild the figures and tables
 
@@ -11,20 +11,32 @@ python -m pip install -r requirements.txt
 python reproduce.py --output results
 ```
 
-The command writes the four manuscript figures as PDFs, the numeric contents of Tables 2 and 3 as CSVs, per-comparison timing and transfer tables, and `results/summary.json`. This calculation uses the recorded measurements and needs no data download.
+The command rebuilds figures and CSV tables from the recorded measurements. It checks the evidence files and the frozen crossover schedule. No image downloads are needed for this replay.
 
-All 651 scheduled attempts are represented, including nine memory-limit stops and nine prelaunch exclusions. The analysis takes the median of three repeats per specimen, then the median of the paired specimen ratios. Across nine sandstones, certificate/geometric-Cholesky time ratios were 0.39, 0.20 and 0.08 on the 48³, 64³ and 96³ grids. No tested grid pair bracketed a crossover. With fixed-tolerance PCG as comparator, certification cost 1.85 times as much at 96³ for a residual tolerance of 10⁻¹⁰. These are cold timings on the study workstation.
+| Output under `results/` | Contents |
+| --- | --- |
+| `cost.pdf`, `transfer.pdf`, `paired_costs.csv` | Original cold timings and comparison of absolute and outlet-scaled budgets |
+| `round5/crossover/` | Qualified specimen pairs, coverage of each grid and budget, grid-size and thread figures, and a comparison of the same three rocks against the number of unknowns |
+| `round5/adjoints/` | Adjoint costs against a same-session fixed residual control, individual checkpoint delays and a cost–delay figure |
+| `round5/reliability/` | Unique-trajectory decision counts, outlet-level conservative rejections and a manufactured test of the eigenvalue assumption |
 
-`data/` contains per-attempt measurements, recorded checkpoint bounds and independent verdicts, and the inputs to the plots. The checkpoint calculation rechecks the common target at 6,894 visits. The threshold plot uses retained counts from the earlier tolerance sweep. The full reference vectors and earlier campaign archives are held separately.
+The original timing series preserves 651 scheduled attempts. Across nine sandstones, certified PCG took 0.39, 0.20 and 0.08 times the geometric Cholesky time at 48³, 64³ and 96³. It took 1.85 times the fixed 10⁻¹⁰ PCG time at 96³. Each ratio takes three cold times per policy and specimen, then pairs the specimen medians. The reliability audit reduces 6,894 checkpoint visits to 2,299 distinct checks on 44 trajectories from 17 materials. Independent scoring agreed with all 44 joint acceptances and all 2,255 joint rejections.
+
+In the follow-up, geometric Cholesky was faster on all nine 24³ volumes and certified PCG was faster on all nine 32³ volumes at each of the three budgets. At the main budget their median certified/direct time ratio fell from 1.55 to 0.78. At 262,144 unknowns the same three sandstones gave a ratio of 4.36 on slices (512²) and 0.18 on volumes (64³), with identical solver backends and one thread. Increasing the native thread limit to eight raised the volume ratio to 0.47. All 648 cold calls returned. Of the 918 target-specific evaluations, 36 on the two largest slice grids at the tightest budget had insufficiently precise independent references. The direct solve is counted once per cold call even when its output is evaluated against three budgets.
+
+`data/` holds the original per-attempt and checkpoint records. The split-outlet prediction table and earlier figures remain available as supplementary outputs. `round5/evidence/` holds the three compressed follow-up datasets, with member checksums. The published protocols and `round5/registrations.sha256` identify the frozen schedules.
+
+In the separate adjoint comparison on S1, S5 and S9, all 90 runs qualified independently. At 96³, the sequential 10⁻¹⁰ certificate cost 1.77 times its same-session fixed PCG control. Refining each adjoint against the remaining outlet budget reduced that ratio to 1.48. All 72 certified runs stopped at the first independently passing checkpoint. Checkpoints were five primal iterations apart.
 
 ## Run a fresh solve
 
 ```sh
 python -m solver.slice R2_channel_K100_center_M04_N128 --policy fixed9
 python -m solver.volume --verify
+python -m round5.adjoints_public solve --policy adaptive --grid 48 --verify
 ```
 
-The first command runs one of eight synthetic 128² cases. The second uses the bundled 48³ S1 conductivity field, solves the primal and two adjoints, then computes a separate same-grid reference to score the fluxes and energy error. On the study environment it returned lower and upper fluxes of 17.34908476 and 20.89949992 after 10 primal iterations. The recorded timings used CPython 3.12.13 on Windows x64, an AMD Ryzen AI 7 445 with 31.07 GiB of RAM, and one native thread per library (MKL 2026.1 and OpenBLAS 0.3.31).
+The first command runs one of eight synthetic 128² cases. The second and third use the bundled 48³ S1 conductivity field and compute a separate same-grid reference to score the delivered fluxes and energy error. The original certificate returned lower and upper fluxes of 17.34908476 and 20.89949992 after 10 primal iterations. The study used CPython 3.12.13 on Windows x64, an AMD Ryzen AI 7 445 with 31.07 GiB RAM, MKL 2026.1 and OpenBLAS 0.3.31.
 
 For other sandstone cases, download the corresponding original Figshare archive and keep its original name. The solver checks the SHA-256 of the archive and voxels before assembling the system. Reading 7z files requires libarchive's `bsdtar` or Windows `tar`. For example, with `S2.7z` in the current directory, run
 
@@ -34,6 +46,14 @@ python -m solver.volume S2.7z --grid 64 --policy fixed10
 ```
 
 Both commands accept `--help` for the policy choices. The 96³ Cholesky command monitors the worker against 10 GiB and 300 seconds and prints a completed primary solve before attempting factor reuse. The archived 20 GiB sensitivity is available in the measurement replay.
+
+To repeat the full matched-backend and thread schedule on a different machine, place the nine original archives in one directory. The freeze command records the code, environment and slot order in a new output directory. The run charges offline references separately and can take up to three hours of worker time.
+
+```sh
+python -m round5.crossover freeze --output fresh
+python -m round5.crossover run --output fresh --sources path/to/archives
+python -m round5.crossover plot --output fresh
+```
 
 ## Image credit
 

@@ -1,4 +1,4 @@
-"""Rebuild the four article figures and its numerical results from recorded measurements."""
+"""Rebuild the paper figures and tables from recorded measurements."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -229,4 +229,7 @@ def rebuild(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("results"))
-    rebuild(parser.parse_args().output)
+    output = parser.parse_args().output
+    rebuild(output)
+    from round5.replay import replay
+    replay(output / "round5")
