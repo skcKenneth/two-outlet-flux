@@ -1,0 +1,92 @@
+{
+  "S1": {
+    "archive_sha256": "c03c6390aeb24e09f1933531e41e3e35f3807b86126c6fdf8a6bb2ebb2cf0b8f",
+    "raw_sha256": "544f8f1634998ec216678b52c6bf73ee2d9e99437bd664a8743b393c394397a5",
+    "doi": "10.6084/m9.figshare.1189274.v1",
+    "fields": {
+      "48": "f0b5f42e35ef8c148b00e09ff1a80dba49e5baed34f4dcd6dd4097250c01f0c8",
+      "64": "2cad9257885b3e13c8f55e1b936c809d9c3718518d053bae0e6b8449d71d4401",
+      "96": "3350cb8c555cc32474c40055b2bca3350e2aa8fb6c0cabbc9cf78f3e2bfce49c"
+    }
+  },
+  "S2": {
+    "archive_sha256": "404e05df3311bc11db25267be2abe27d01763e2d7cd4082d8a1554d56d656969",
+    "raw_sha256": "3631584b756ff2327760a4b8d0df2b0425b96a5c2c9cd2e1c032f6f7d101ccef",
+    "doi": "10.6084/m9.figshare.1189275.v1",
+    "fields": {
+      "48": "4c8f50b2747af8be2f2b4d6395bc9e798e9df0b040dd60b6d738354b47a3b3ec",
+      "64": "c1ed34affbe3e4a4e91c70f9717ec540281c025ffd157be382e337696efd3de0",
+      "96": "afa3f967f46e57e32b97181beb6a7f04a00723ec75e5b5732f663278508b77b5"
+    }
+  },
+  "S3": {
+    "archive_sha256": "a96c043666e31881ea108c75050d97ff75f8992bf83cb067abe5cb4b652a7520",
+    "raw_sha256": "bbb13aeeb71c7a16b58a8a578a737b6fc90cad5dc8b972cccd61f51707851e4c",
+    "doi": "10.6084/m9.figshare.1189276.v1",
+    "fields": {
+      "48": "3010dbb7028579bc69971d60fbb607b92a80650e1722555d7e4f5aa65975b565",
+      "64": "46949ab71b28df7dd7c9cbab9bc7211e27d2f419175d925eb66b5d68c89f463a",
+      "96": "3f3484ea8d2c3aa5e589f4a3124076b43e7ec9a6bb91f6b603bccf53e8c43798"
+    }
+  },
+  "S4": {
+    "archive_sha256": "c647e1d2a2bd95a2bdcf0f25d0cdfaba3d41555ff32bea6e439f5d2483408296",
+    "raw_sha256": "bc976f35d85c5cd776220d4724094e484ddba94b0dd705f9c4ceff738cfd41b6",
+    "doi": "10.6084/m9.figshare.1189280.v1",
+    "fields": {
+      "48": "7187019508156e2178e1fd8f111a3c5759bfe806667d1ed3ea770c3ce1d90230",
+      "64": "da5976f0d715631883504cf36260ddbe32608f8627c5d9fd0c003cf561aced9a",
+      "96": "bf58430cbe870d78b2a50c249a4bbccdf834b98dfbd00bce17555328cee87827"
+    }
+  },
+  "S5": {
+    "archive_sha256": "c705ad839a4e3110794c5956e7b441f45af7f9581e83b234b4a8378bdda8dc2f",
+    "raw_sha256": "2cab1ec6b3c99c81200dc7d90e428494dc562e19ff5b4a88602509717165bf98",
+    "doi": "10.6084/m9.figshare.1189281.v1",
+    "fields": {
+      "48": "e57c8e40b9b7e839cda7b20e3b41d43a4eea05487a6b5014adffd81b8323a79d",
+      "64": "eb993379e3fe320b8a677aade3f0a44ed2d519f7c5a49dcb17c64e7de0daed6f",
+      "96": "2b4fb00d25c3eabd1be3cb21ab8226e3dae09a99b5584d416163bf3c9a700255"
+    }
+  },
+  "S6": {
+    "archive_sha256": "54bb84ebac1c8ee27e88331c378db6b8a0fe6b07dc1aa61c064b54b406515d2d",
+    "raw_sha256": "7c14af6399f16864a545fb6a94cedec55d3526b0f3e74f60a4f228d11a9f8c93",
+    "doi": "10.6084/m9.figshare.1189282.v1",
+    "fields": {
+      "48": "4101d82060fad5dedbb6cf13dcaa8219f4a3d583fc8fa6be1a57da0dd7b6c17b",
+      "64": "2e7c1318b3a9a5195b875c71ef4bbf3121adae4ad5af8e9e68f4ad26693f5816",
+      "96": "c22c3c002bd425d839bcb4c8e7c169e6c6e59750ed09f220e5c433e6842d37b3"
+    }
+  },
+  "S7": {
+    "archive_sha256": "22d90e5571bda7232a07be1c3211ff7c378a8bb610bd5e5acbd55437ecb4f8c0",
+    "raw_sha256": "d4c65556df14bd5caf60278c6ceb855adf18d5741e8fe3495ff387a530060276",
+    "doi": "10.6084/m9.figshare.1189284.v1",
+    "fields": {
+      "48": "28d733c4feca0c5f3dbf63c84c1e889761d589a6e2de18b2a8b5222ab5149815",
+      "64": "ec9e0f3323d1d285c9b203e6ef2c7093843fa140ea3b18985671a17f3d1fdfcf",
+      "96": "2cf03bebf405c76069aa768f93cff74f4b41845c65e70283941dd91b85ba613b"
+    }
+  },
+  "S8": {
+    "archive_sha256": "aeff50f65b7c933b70ff2f44ed0a71fc9932ff3065a7fdf56838b295ea8d81f2",
+    "raw_sha256": "f4770fbce843b6c69ed7b7641704ebcb37dda5cda5b2ed5db46c00f1a2cb2cc4",
+    "doi": "10.6084/m9.figshare.1189285.v1",
+    "fields": {
+      "48": "91c055b7369acf6bbd77128ef3e003258f651d146aea23d1ba5f78da1ccc1701",
+      "64": "56f82a4bc0830806aaa9852978b0e8daeb95ce22207f634333602bee71d1a42f",
+      "96": "5e4d79398e9846bc96bddac1469678989c68aa98f01c0d56e82f376a13fcc808"
+    }
+  },
+  "S9": {
+    "archive_sha256": "cc4717495802a260815f3d95ec26bc0ebd1268ed2f1f50cd40f52a954446f5f6",
+    "raw_sha256": "4fdc65d7f1e503fb11bd7045d50697c7884785ddf5475024dbec52e08a8fd242",
+    "doi": "10.6084/m9.figshare.1189286.v1",
+    "fields": {
+      "48": "a003e8b662f2dc86e3e0bbbe8884840a120d4589e5355453e57aa523f5778fd3",
+      "64": "4fd5f169bd1c54fe93f34f56a63a57b6309c79bcb724145144716858fc5a6ef3",
+      "96": "78e959ed38fabb687099036cd9fbbed005cd95549020b68a311ce664eba2fca6"
+    }
+  }
+}
