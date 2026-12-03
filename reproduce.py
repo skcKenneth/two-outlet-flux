@@ -3,11 +3,13 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 import gzip
+from hashlib import sha256
 from itertools import product
 import json
 from math import comb
 from pathlib import Path
 from statistics import median, quantiles
+from zipfile import ZipFile
 
 from figures import cost_figure, records, transfer_figure
 from earlier_figures import earlier_figures
@@ -231,5 +233,15 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("results"))
     output = parser.parse_args().output
     rebuild(output)
-    from round5.replay import replay
-    replay(output / "round5")
+    from round5.replay import replay as replay_followup
+    from round6.equal_assurance import replay as replay_equal_assurance
+    from round6.v4_endpoints import write_endpoints
+    replay_followup(output / "round5")
+    write_endpoints(output / "round6")
+    followup = Path(__file__).resolve().parent / "round6"
+    bundle = followup / "evidence/equal_assurance.zip"
+    digest, filename = (followup / "registrations.sha256").read_text(encoding="ascii").split()
+    with ZipFile(bundle) as evidence:
+        if filename != "registration.json" or sha256(evidence.read(filename)).hexdigest() != digest:
+            raise ValueError("The final comparison differs from its published registration")
+    replay_equal_assurance(bundle, output / "round6/equal_assurance")

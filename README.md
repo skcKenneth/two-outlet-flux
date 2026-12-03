@@ -1,6 +1,6 @@
 # Two outlet fluxes in diffusion solves
 
-Computations for *The Cost of Certifying Two Outlet Fluxes in Diffusion Solves*. The comparison measures how long each solver takes to deliver two fluxes of the same finite-volume system. The main absolute algebraic error budget is 0.0000025 per outlet. The December follow-up varies the budget, grid size, thread setting and method for computing the two adjoints.
+Computations for *The Cost of Certifying Two Outlet Fluxes in Diffusion Solves*. The main budget is an absolute algebraic error of 0.0000025 per outlet of a finite-volume system. The final comparison times both AMG-PCG and geometric Cholesky through delivery of the two fluxes and their error bounds. Cholesky reuses its factors to solve both adjoint systems.
 
 ## Rebuild the figures and tables
 
@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python reproduce.py --output results
 ```
 
-The command rebuilds figures and CSV tables from the recorded measurements. It checks the evidence files and the frozen crossover schedule. No image downloads are needed for this replay.
+This replay uses the bundled measurements and verifies their hashes and schedules. Fresh sandstone runs use the original images linked below.
 
 | Output under `results/` | Contents |
 | --- | --- |
@@ -19,14 +19,14 @@ The command rebuilds figures and CSV tables from the recorded measurements. It c
 | `round5/crossover/` | Qualified specimen pairs, coverage of each grid and budget, grid-size and thread figures, and a comparison of the same three rocks against the number of unknowns |
 | `round5/adjoints/` | Adjoint costs against a same-session fixed residual control, individual checkpoint delays and a cost–delay figure |
 | `round5/reliability/` | Unique-trajectory decision counts, outlet-level conservative rejections and a manufactured test of the eigenvalue assumption |
+| `round6/v4_endpoints.csv` | Stop iterations, identical iterates across three budgets and median setup and delivery times near the original crossover |
+| `round6/equal_assurance/` | The final paired comparison, with separate times for Cholesky through primal delivery and through certification of both outlets |
 
-The original timing series preserves 651 scheduled attempts. Across nine sandstones, certified PCG took 0.39, 0.20 and 0.08 times the geometric Cholesky time at 48³, 64³ and 96³. It took 1.85 times the fixed 10⁻¹⁰ PCG time at 96³. Each ratio takes three cold times per policy and specimen, then pairs the specimen medians. The reliability audit reduces 6,894 checkpoint visits to 2,299 distinct checks on 44 trajectories from 17 materials. Independent scoring agreed with all 44 joint acceptances and all 2,255 joint rejections.
+In the final single-thread experiment, all 216 solves qualified on the nine sandstone specimens. When both solvers delivered certified fluxes, the median PCG/Cholesky time ratio was 1.50 at 24³ and 0.76 at 32³. Using the direct time through primal delivery in those same runs gave 1.72 and 0.83. All nine specimens reversed the cost ordering between the two grids under both timing definitions.
 
-In the follow-up, geometric Cholesky was faster on all nine 24³ volumes and certified PCG was faster on all nine 32³ volumes at each of the three budgets. At the main budget their median certified/direct time ratio fell from 1.55 to 0.78. At 262,144 unknowns the same three sandstones gave a ratio of 4.36 on slices (512²) and 0.18 on volumes (64³), with identical solver backends and one thread. Increasing the native thread limit to eight raised the volume ratio to 0.47. All 648 cold calls returned. Of the 918 target-specific evaluations, 36 on the two largest slice grids at the tightest budget had insufficiently precise independent references. The direct solve is counted once per cold call even when its output is evaluated against three budgets.
+Each paired ratio uses the median of three cold times per policy on one specimen. We then report the median across the eligible specimens. At the original 24³ and 32³ endpoints, all 162 certified runs stopped at iteration ten. All 54 specimen–grid–repeat groups returned the same iterate across the three budgets. Median Cholesky setup grew from 0.041 to 0.201 s across those grids, while total certified PCG time grew from 0.070 to 0.165 s.
 
-`data/` holds the original per-attempt and checkpoint records. The split-outlet prediction table and earlier figures remain available as supplementary outputs. `round5/evidence/` holds the three compressed follow-up datasets, with member checksums. The published protocols and `round5/registrations.sha256` identify the frozen schedules.
-
-In the separate adjoint comparison on S1, S5 and S9, all 90 runs qualified independently. At 96³, the sequential 10⁻¹⁰ certificate cost 1.77 times its same-session fixed PCG control. Refining each adjoint against the remaining outlet budget reduced that ratio to 1.48. All 72 certified runs stopped at the first independently passing checkpoint. Checkpoints were five primal iterations apart.
+`data/` holds the original measurements, including unsuccessful attempts. The protocols and compressed measurements for the follow-ups are in `round5/` and `round6/`. At the tightest slice budget, 36 of the 918 target-specific evaluations in the earlier crossover study had insufficient reference precision.
 
 ## Run a fresh solve
 
@@ -45,9 +45,15 @@ python -m solver.slice S2.7z --policy direct
 python -m solver.volume S2.7z --grid 64 --policy fixed10
 ```
 
-Both commands accept `--help` for the policy choices. The 96³ Cholesky command monitors the worker against 10 GiB and 300 seconds and prints a completed primary solve before attempting factor reuse. The archived 20 GiB sensitivity is available in the measurement replay.
+To repeat the final four-grid comparison, place the nine original archives in one directory. Freeze the environment and schedule in a new output directory before running the workers. The protocol allows 45 minutes of total worker time.
 
-To repeat the full matched-backend and thread schedule on a different machine, place the nine original archives in one directory. The freeze command records the code, environment and slot order in a new output directory. The run charges offline references separately and can take up to three hours of worker time.
+```sh
+python -m round6.equal_assurance freeze --output fresh-v5
+python -m round6.equal_assurance run --output fresh-v5 --sources path/to/archives
+python -m round6.equal_assurance export --output fresh-v5 --bundle fresh-v5/equal_assurance.zip
+```
+
+The earlier matched-backend and thread schedule allows three hours of worker time.
 
 ```sh
 python -m round5.crossover freeze --output fresh
