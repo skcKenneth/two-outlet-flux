@@ -1,4 +1,8 @@
 * text=auto eol=lf
-*.gz binary
-*.npz binary
+*.png binary
+*.pdf binary
 *.zip binary
+data/references/*.json -text !eol
+data/*.json -text !eol
+formal/audit.txt -text !eol
+data/*.log -text !eol

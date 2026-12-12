@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "lower": {
+      "iterations": 99,
+      "scipy_info": 0
+    },
+    "primal": {
+      "iterations": 100,
+      "scipy_info": 0
+    },
+    "upper": {
+      "iterations": 99,
+      "scipy_info": 0
+    }
+  },
+  "delta_energy": 3.589158203162298e-10,
+  "diagonal_allowance": 3.8857805861880485e-14,
+  "energy_scale_lower": 8.89777683847737,
+  "field_sha256": "dbe19017655db855acf6fd2af0a785466f49667aff9401c42437bb8318dc525f",
+  "flux": {
+    "lower": {
+      "J_ref": 19.39581030787025,
+      "adjoint_residual_upper": 1.8680451130681004e-11,
+      "delta": 2.261730538574681e-10,
+      "s": 19.39581030787025
+    },
+    "upper": {
+      "J_ref": 19.84041684492084,
+      "adjoint_residual_upper": 1.5850686156751192e-11,
+      "delta": 2.2806508304274583e-10,
+      "s": 19.84041684492084
+    }
+  },
+  "lambda_lower": 0.00012207031246114207,
+  "pools": [
+    {
+      "api": "mkl",
+      "library": "mkl_rt.3.dll",
+      "package": "runtime",
+      "threads": 1,
+      "version": "2026.1-Product"
+    },
+    {
+      "api": "openblas",
+      "library": "libopenblas.dll",
+      "package": "cvxopt",
+      "threads": 1,
+      "version": "0.3.31"
+    }
+  ],
+  "primal_residual_upper": 3.5284107690585395e-11,
+  "reference_seconds": 0.19770549998793285,
+  "registration": "1353a23f66e27f70a1bdc95feee3167192d773cf73b7cd5f2bd72c6f4e24eedc",
+  "residual_roundoff": 6.517255085452752e-12,
+  "source": "SciPy CG with homogeneous box FFT inverse",
+  "status": "complete",
+  "system_sha256": "af0be72bca304a5b17377e8fabc254a8a59f8c2be1d6734ed640a3754d813511",
+  "vector_sha256": "42041c0f2b482cf085a7da586afacab1e0566ac654b76e4346546775c1efbbe8"
+}

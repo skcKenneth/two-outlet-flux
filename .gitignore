@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
 .venv/
+.mpl/
 results/
+fresh/
+inputs/
 *.7z
+*.npy
+sandstone-inputs.zip
+formal/.lake/
+*.olean*

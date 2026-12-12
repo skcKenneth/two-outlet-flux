@@ -1,0 +1,74 @@
+{
+  "array_sha256": "558f6dc9f968d847a61e0b72e7cd79ced55b5d756369a927f4226aa1e5004290",
+  "check_period": 5,
+  "counts": {
+    "lower": {
+      "iterations": 119,
+      "scipy_info": 0
+    },
+    "primal": {
+      "iterations": 120,
+      "scipy_info": 0
+    },
+    "upper": {
+      "iterations": 119,
+      "scipy_info": 0
+    }
+  },
+  "delta_energy": 2.4534559997586687e-09,
+  "diagonal_allowance": 1.295260195396016e-14,
+  "dimension": 3,
+  "dof": 884736,
+  "dual_witnesses": {
+    "lower": {
+      "iterate_file": "iterates/S9_N96/ba2c90ee8f125cc9934a89542659707ffb61c70fc33579f2e96137058e2a9677.npy",
+      "iterate_sha256": "ba2c90ee8f125cc9934a89542659707ffb61c70fc33579f2e96137058e2a9677"
+    },
+    "upper": {
+      "iterate_file": "iterates/S9_N96/277be10c68574ef343852f449f437da3c0a53b593ac5c0e65d2c9cb3b1edce5a.npy",
+      "iterate_sha256": "277be10c68574ef343852f449f437da3c0a53b593ac5c0e65d2c9cb3b1edce5a"
+    }
+  },
+  "ended_utc": "2026-12-02T08:21:18.962943+00:00",
+  "energy_scale_lower": 7.982169092630172,
+  "environment_sha256": "9727f1229006d55006601f7c512da6e44402466de92b2e113ccdd0e78f3b3d64",
+  "exit_code": 0,
+  "field_receipt_sha256": "82ee2d711e275143c180dda9a8e32a35788ff256370fcfbe5af3b29d09a6de8c",
+  "field_sha256": "78e959ed38fabb687099036cd9fbbed005cd95549020b68a311ce664eba2fca6",
+  "flux": {
+    "lower": {
+      "J_ref": 18.692967233023555,
+      "adjoint_residual_upper": 2.0825807766560426e-11,
+      "delta": 2.471203425699376e-09,
+      "s": 18.692967233023555
+    },
+    "upper": {
+      "J_ref": 17.75451829063441,
+      "adjoint_residual_upper": 2.1651696306619488e-11,
+      "delta": 2.3165426662949394e-09,
+      "s": 17.75451829063441
+    }
+  },
+  "lambda_lower": 4.521122672232578e-06,
+  "n": 96,
+  "original_receipt_sha256": "4811b806f24e5a866877d8ebfb57359945a9a55a7c1988e6d27e471e6ef56713",
+  "peak_tree_rss_bytes": 278646784,
+  "phase_inputs_sha256": "501057c21d9ef1579f6c1e9031c6fa2bea2744a22e5c5287ca72f7b91bcc66e7",
+  "planned": true,
+  "policy": "reference",
+  "primal_residual_upper": 4.1641114323417985e-11,
+  "protocol_sha256": "b92a4bab25f3bfaa51f6687de18a7ff4871617968faa18587df54f3a33765672",
+  "registration_sha256": "043e12ef9b735ab29da506f063701221f6c540aa7ba551b65f0fe27b7b4d6e6e",
+  "residual_roundoff": 1.2484266543813011e-11,
+  "rss_limit_bytes": 10737418240,
+  "session": 0,
+  "software_commit": "cc8c4386d31f7070c96fbb33314fcb5ad75d5a8b",
+  "source": "SciPy CG with homogeneous box FFT inverse",
+  "specimen": "S9",
+  "started_utc": "2026-12-02T08:20:36.633577+00:00",
+  "status": "complete",
+  "system_sha256": "d9bf4f310196f854ac927cac0207471e30fd103d4682c8b3cda1254a32b52883",
+  "vector_sha256": "558f6dc9f968d847a61e0b72e7cd79ced55b5d756369a927f4226aa1e5004290",
+  "wall_limit_seconds": 300.0,
+  "watchdog_seconds": 42.319684199999756
+}

@@ -1,0 +1,43 @@
+{
+  "groups": {
+    "24_b1": {
+      "finite_upper": 18,
+      "observed": 18
+    },
+    "24_b2": {
+      "finite_upper": 15,
+      "observed": 18
+    },
+    "24_babs": {
+      "finite_upper": 17,
+      "observed": 18
+    },
+    "32_b1": {
+      "finite_upper": 17,
+      "observed": 18
+    },
+    "32_b2": {
+      "finite_upper": 11,
+      "observed": 18
+    },
+    "32_babs": {
+      "finite_upper": 11,
+      "observed": 18
+    },
+    "96_b1": {
+      "finite_upper": 11,
+      "observed": 18
+    },
+    "96_b2": {
+      "finite_upper": 0,
+      "observed": 18
+    },
+    "96_babs": {
+      "finite_upper": 3,
+      "observed": 18
+    }
+  },
+  "registration": "ee473d04a62bf469f4869e0e3c886b18b15fe3e9e2a5b6ad64c1bc28a396ab57",
+  "rows": 162,
+  "status": "PASS"
+}

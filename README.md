@@ -1,33 +1,48 @@
-# Certifying two outlet fluxes in 3D diffusion solves
+# When to Certify Two Outlet Fluxes in Three-Dimensional Diffusion Solves
 
-When a solver must bound the error in two heat fluxes before returning them, which method delivers first? We compared multigrid-preconditioned conjugate gradients (PCG) with geometrically ordered Cholesky on nine sandstone volumes. Each cold solve included matrix assembly, solver setup and delivery of both fluxes. Each outlet had an absolute algebraic error budget of 2.5 × 10⁻⁶.
+A heat solver can check both outlet fluxes at every iteration, or wait until the residual reaches a threshold. How much does checking early cost, and does it let the solver stop sooner?
 
-**Cholesky was faster on all nine rocks at 24³. PCG was faster on all nine at 32³.** The median paired PCG/Cholesky time ratio moved from 1.36 to 0.66. Both solvers used the same residual-only certificate and one native thread.
+On nine sandstone volumes at **96³ cells**, checking at the residual trigger instead of every step reduced median paired monitoring time by **85.7%** and total cold time by **6.3%**. The first deferred certificate passed in all 27 runs. Both schedules and the fixed residual rule returned the same solution within each matched group. Deferral was faster overall on eight rocks. On S9 it took **11.4% longer**.
 
-![Cold solve times by grid size and nine within-rock PCG/Cholesky time ratios at each crossover endpoint. All residual-only ratios are above one at 24 cubed and below one at 32 cubed.](docs/crossover.png)
+![Cold time and primal stopping step for four PCG policies, showing the median and range of three runs on each of nine rocks. The three primal-only policies agree in step count.](figures/cost_steps.png)
 
-The shaded band brackets the two measured endpoints. Each symbol on the right represents one rock. Open diamonds show a separate timing session in which each solver computed two adjoints.
+Each time ratio divides two three-run medians for the same rock. The summary takes the median of the nine ratios. The fixed rule has no online certificate. A matching stop in these measurements does not guarantee that the rule certifies either outlet.
 
-### What did certification cost at 96³?
+## Check the evidence
 
-Residual-certified PCG took **11.4% longer** than PCG with a fixed relative residual tolerance of 10⁻¹⁰, measured by the median of nine within-rock ratios. The certificate passed at iteration 20 on every rock. Fixed PCG stopped at iterations 15–17 and both outlet fluxes passed independent checks on all nine. Every one of the 432 scheduled solves passed the study's independent accuracy checks.
-
-## Reproduce the figures and tables
-
-From the repository root, use Python 3.12. The first command verifies the archived inputs using the standard library. The next two install the numerical stack and rebuild all four figures and their underlying tables in `results/`.
+From the repository root, use Python 3.12. The first command needs only the standard library. The second also writes all six CSV files, the summary, the two manuscript tables and the norm-bound calculation in a new directory.
 
 ```sh
-python reproduce.py --verify
-python -m pip install -r requirements.txt
-python reproduce.py --output results
+python -I -B reproduce.py --verify
+python -I -B reproduce.py --output results --tables-only
 ```
 
-| To inspect | Open |
-| --- | --- |
-| What was fixed before timing | [Experimental protocol](study/PROTOCOL.md) |
-| Raw timings, stop histories and independent accuracy checks | [Registered measurements](data/measurements.zip) |
-| How each manuscript figure was drawn | [Figure sources](figures/) |
-| The certificate and solver implementations | [Study methods](study/numerics.py) · [Finite-volume solver](solver/) |
-| How to check one solve or repeat all cold timings | [Reproduction guide](docs/reproduction.md) |
+To also rebuild the figures, install the plotting stack and choose a new destination.
 
-The sandstone images are by the Imperial College Consortium on Pore-scale Imaging and Modelling. The study assigns conductivities to the pore and solid phases of the segmented images. The specimen manifest identifies the versioned source images and their checksums. [Specimen manifest](solver/sources.json) · [S1 dataset](https://doi.org/10.6084/m9.figshare.1189274.v1) · [Image licence, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+```sh
+python -m pip install matplotlib==3.11.0
+python reproduce.py --output results-with-figures
+```
+
+The replay uses the measured data. It launches no new PCG solves. Timings cover assembly, fresh multigrid setup, all iterations, checks and delivery on a single Windows host. Both outputs have absolute algebraic error budget 2.5 × 10⁻⁶ for the stored binary64 system.
+
+## What was measured?
+
+| Grid | Timed solves | Design |
+| --- | ---: | --- |
+| 24³ | 27 | Every step, three runs per rock |
+| 32³ | 27 | Every step, three runs per rock |
+| 96³ | 108 | Fixed, Every step, Deferred and Two adjoints, three runs each per rock |
+
+All 162 solves met the independent accuracy criteria. The 27 offline trajectories cover 54 first-repetition stops. At 96³ the signed certificate passed 3–5 steps after the independent reference first confirmed both fluxes. Bounds here concern algebraic error. Model and discretization errors are separate.
+
+| Question | Files |
+| --- | --- |
+| Which work was planned and charged? | [Protocol](PROTOCOL.md) · [Frozen registration](data/registration.json) |
+| Which timings support the comparison? | [Individual solves](tables/attempts.csv) · [Paired comparisons](tables/paired.csv) · [All recorded checks](tables/checkpoints.csv) |
+| How tight were the bounds? | [First passes](tables/passages.csv) · [Trajectories](tables/trajectories.csv) · [Bound/error intervals](tables/tightness_intervals.csv) |
+| How were the tables and figure made? | [Table calculations](analysis/paper_tables.py) · [Plotting code](analysis/figures.py) · [Vector figure](figures/cost_steps.pdf) |
+| Which guarantees were checked? | [Numerical implementation](study/numerics.py) · [Lean proof and assumptions](formal/) · [Independent checks](data/audit.json) |
+| How can I repeat the measurements? | [Reproduction guide](REPRODUCE.md) · [Measurement archive](data/measurements.zip) · [Input bundle](https://github.com/skcKenneth/two-outlet-flux/releases/latest) |
+
+The Imperial College Consortium on Pore-scale Imaging and Modelling provides the nine source images under CC BY 4.0. See [attribution and individual dataset DOIs](data/ATTRIBUTION.md).

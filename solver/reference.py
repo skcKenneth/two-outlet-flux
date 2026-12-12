@@ -118,39 +118,3 @@ def build_reference(system, *, return_duals=False):
     if return_duals:
         data["dual_vectors"] = duals
     return x, data
-
-
-def score(system, x, delivered, xref, reference):
-    """Score only after method return; each label includes reference uncertainty."""
-    if x is None or not np.isfinite(x).all():
-        return {"status": "unresolved", "reason": "missing finite returned vector"}
-    if system.signature() != reference["system_sha256"]:
-        raise ValueError("Offline reference operator mismatch")
-    error = x - xref
-    # The stored diagonal is only a rounded sum of the face contributions.
-    # Also bound FP64 formation of the vector difference by ||d||_2 times
-    # sqrt(||A||_infty), where ||A||_infty <= 2max(diag)+eta.
-    form = EPS * norm_upper(np.abs(x) + np.abs(xref))
-    rounding = math.sqrt(2*system.A.diagonal().max()+system.diagonal_allowance) * form
-    energy = (math.hypot(system.energy(error), math.sqrt(system.diagonal_allowance)*norm_upper(error))
-              * (1.+gamma(8*x.size+64)) + rounding) / reference["energy_scale_lower"]
-    e_upper = up(energy + reference["delta_energy"])
-    energy_ok = reference["delta_energy"] <= .05*ENERGY_TARGET and e_upper <= ENERGY_TARGET
-    labels = {}
-    for name in WINDOWS:
-        ref = reference["flux"][name]
-        value = float(delivered[name])
-        absolute = abs(value-ref["J_ref"])
-        eround = up(EPS*(abs(value)+abs(ref["J_ref"])))
-        uncertainty = up(ref["delta"]+eround)
-        upper = up(absolute + uncertainty)
-        lower = max(0., float(np.nextafter(absolute - uncertainty, -np.inf)))
-        scale = ref["s"]
-        label = {"value": value, "lower_abs": lower, "upper_abs": upper,
-                 "s": scale, "uncertainty": uncertainty}
-        for flavor, target in (("own", FLUX_TARGET*scale), ("public", PUBLIC_TARGET)):
-            label[flavor] = ("unresolved" if uncertainty > .05*target else "pass" if upper <= target
-                             else "fail" if lower > target else "unresolved")
-        labels[name] = label
-    return {"status": "complete", "energy_upper": e_upper, "energy_qualified": energy_ok,
-            "flux": labels}

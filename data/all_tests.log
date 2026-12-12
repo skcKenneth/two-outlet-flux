@@ -1,0 +1,19 @@
+test_atomic_censor_and_resume (tests.test_design.Design.test_atomic_censor_and_resume) ... ok
+test_orders (tests.test_design.Design.test_orders) ... ok
+test_worker (tests.test_design.Design.test_worker) ... ok
+test_cancellation_and_subnormal_products (study.checks.Arithmetic.test_cancellation_and_subnormal_products) ... ok
+test_exact_stored_assembly_and_row_residuals (study.checks.Arithmetic.test_exact_stored_assembly_and_row_residuals) ... ok
+test_opposite_outlets_and_every_subset_of_wall (study.checks.Arithmetic.test_opposite_outlets_and_every_subset_of_wall) ... ok
+test_rejects_wrong_class_and_invalid_guards (study.checks.Arithmetic.test_rejects_wrong_class_and_invalid_guards) ... ok
+test_exact_affine_outputs_including_computed_duals (study.checks.Policies.test_exact_affine_outputs_including_computed_duals) ... ok
+test_one_true_residual_per_check (study.checks.Policies.test_one_true_residual_per_check) ... ok
+test_scipy_and_replay_at_identical_iterates (study.checks.Policies.test_scipy_and_replay_at_identical_iterates) ... ok
+test_trigger_failure_continues_without_restart (study.checks.Policies.test_trigger_failure_continues_without_restart) ... ok
+test_coincident_steps_do_not_excuse_a_wrong_solution (tests.test_reporting.Reporting.test_coincident_steps_do_not_excuse_a_wrong_solution) ... ok
+test_pairing_before_aggregation_and_censoring (tests.test_reporting.Reporting.test_pairing_before_aggregation_and_censoring) ... ok
+test_zero_denominators_are_not_dropped (tests.test_reporting.Reporting.test_zero_denominators_are_not_dropped) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.719s
+
+OK

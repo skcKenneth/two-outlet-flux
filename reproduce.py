@@ -1,83 +1,103 @@
-"""Rebuild the final comparisons and four paper figures from the study inputs."""
+"""Verify the registered study or regenerate the paper tables and figure."""
+from pathlib import Path
+from zipfile import ZipFile
 import argparse
-import csv
-from collections import Counter, defaultdict
 import hashlib
 import json
-from pathlib import Path
-from statistics import median
-from study.provenance import COMPARATOR_SHA256, DATA, verify_published_inputs
+import os
+import shutil
+import sys
+import tempfile
 
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from analysis import evidence, crosscheck, interval_audit, paper_tables
 
-def earlier_comparison(out):
-    path = DATA / "adjoint_comparators.csv"
-    if hashlib.sha256(path.read_bytes()).hexdigest() != COMPARATOR_SHA256:
-        raise ValueError("The earlier measurement extract differs from the published input")
-    groups = defaultdict(dict)
-    with path.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            key = (int(row["grid"]), row["specimen"], row["policy"])
-            repeat = int(row["repeat"])
-            if repeat in groups[key] or row["qualified"] != "1":
-                raise ValueError(f"Unexpected earlier trial {key}, repeat {repeat}")
-            groups[key][repeat] = row
-    cells, by_grid = [], []
-    for n in (16, 24, 32, 40, 96):
-        other = "fixed10" if n == 96 else "dual_direct"
-        ratios, costs, steps = [], defaultdict(list), Counter()
-        for i in range(1, 10):
-            specimen = f"S{i}"
-            arm = groups[n, specimen, "dual_pcg"]
-            control = groups[n, specimen, other]
-            if set(arm) != {1, 2, 3} or set(control) != {1, 2, 3}:
-                raise ValueError(f"Incomplete earlier comparison for {specimen} on {n}")
-            top = median(float(r["seconds"]) for r in arm.values())
-            base = median(float(r["seconds"]) for r in control.values())
-            ratio = top / base
-            ratios.append(ratio)
-            costs["dual_pcg_seconds"].append(top)
-            costs["comparator_seconds"].append(base)
-            steps.update(int(r["iterations"]) for r in arm.values() if r["iterations"])
-            for name in ("setup_seconds", "primal_seconds", "adjoint_seconds", "monitor_seconds"):
-                if all(r[name] for r in arm.values()):
-                    costs[name].append(median(float(r[name]) for r in arm.values()))
-            cells.append((n, specimen, other, top, base, ratio))
-        by_grid.append(dict(n=n, comparator=other, pairs=len(ratios),
-                            median_ratio=median(ratios), min_ratio=min(ratios),
-                            max_ratio=max(ratios), dual_pcg_steps=dict(sorted(steps.items())),
-                            **{k: median(v) for k,v in costs.items()}))
-    with (out / "adjoint_specimens.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(("n", "specimen", "comparator", "dual_pcg_seconds", "comparator_seconds", "ratio"))
-        writer.writerows(cells)
-    (out / "adjoint_comparison.json").write_text(
-        json.dumps(by_grid, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+DATA = ROOT / 'data'
+REG = 'ee473d04a62bf469f4869e0e3c886b18b15fe3e9e2a5b6ad64c1bc28a396ab57'
+RUN = '09c50e9c5141fafa66e6c31be848718e331deaad1eaf49f33153b6a44d3eeab2'
+INPUT = '8a949b88dbd681f19e3ba70da40ca5931042fc48a19db05219a6a75722b1dc85'
 
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
 
-def rebuild(out):
-    from figures import checkpoints, crossover, geometry, overhead
-    from study.runner import replay
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
 
-    verify_published_inputs()
-    out.mkdir(parents=True, exist_ok=True)
-    report = replay(DATA / "measurements.zip", out)
-    earlier_comparison(out)
-    geometry.make_figure(out / "geometry.pdf")
-    crossover.make_figure(out / "cases.csv", out / "adjoint_specimens.csv", out / "crossover.pdf")
-    checkpoints.make_figure(out / "checkpoints.csv", out / "checkpoints.pdf")
-    overhead.make_figure(out / "cases.csv", out / "overhead.pdf")
-    return report
+def read(path):
+    return json.loads(path.read_bytes())
 
+def unpack(source, digest, dest):
+    check(sha(source)==digest, f'Archive digest mismatch: {source.name}')
+    with ZipFile(source) as z:
+        names=z.namelist()
+        check(len(names)==len(set(p.lower() for p in names)) and
+              all('..' not in p.split('/') and not p.startswith('/') and '\\' not in p and ':' not in p
+                  for p in names) and z.testzip() is None,'Invalid archive')
+        z.extractall(dest)
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results"), help="destination for tables and figures")
-    parser.add_argument("--verify", action="store_true", help="check study inputs and source hashes without writing outputs")
-    args = parser.parse_args()
-    if args.verify:
-        registration = verify_published_inputs()
-        count = sum(len(pair["methods"]) for pair in registration["schedule"])
-        print(f"Verified the published archive, {count} registered solves, source hashes and comparator data.")
-    else:
-        report = rebuild(args.output)
-        print(f"{report['slots']} enrolled solves, {report['qualification']}; brackets {report['brackets']}")
+def check_inputs(source, work):
+    unpack(source, INPUT, work)
+    for rock,record in read(ROOT/'solver/sources.json').items():
+        check(sha(work/'data/sources'/(rock+'.7z'))==record['archive_sha256'],rock)
+    for key,record in read(DATA/'origin.json')['reference_inputs'].items():
+        check(sha(work/'data/references'/(key+'.npy'))==record['vector_sha256'],key)
+    check(sha(work/'ATTRIBUTION.md')==sha(DATA/'ATTRIBUTION.md'),'Missing attribution')
+    print('Verified nine original image archives and 27 reference vectors.')
+
+def reproduce(output=None, inputs=None, figures=True):
+    check(sha(DATA/'registration.json')==REG,'Wrong study')
+    with tempfile.TemporaryDirectory(prefix='outlet-') as t:
+        work=Path(t)
+        if inputs:
+            check_inputs(inputs, work/'optional')
+        run=work/'campaign'
+        unpack(DATA/'measurements.zip',RUN,run)
+        for name in ('registration.json','replayed.json'):
+            shutil.copyfile(DATA/name,run/name)
+        evidence.verify(run)
+        results=work/'tables'
+        evidence.export(run,results)
+        check({p.name:sha(p) for p in results.iterdir()}==
+              {p.name:sha(p) for p in (ROOT/'tables').iterdir() if p.suffix in ('.json','.csv')},
+              'The regenerated tables differ from the archived results')
+        check(crosscheck.audit(run,results)==read(DATA/'audit.json'),'Independent audit failed')
+        check(interval_audit.audit(run,results)==read(DATA/'intervals.json'),'Interval audit failed')
+        diag=paper_tables.diagnostics(run,results)
+        tex=paper_tables.paper_tables(run,results)
+        check(hashlib.sha256(tex.encode()).hexdigest()=='bad02a068b491046cefb2855c1bb31f117dc9d4c54cdeed81f7da61df9c0fda8',
+              'Manuscript table data mismatch')
+        formal=ROOT/'formal'
+        log=(formal/'audit.txt').read_text(encoding='utf8')
+        for name in ('WallFluxCertificate.lean','Audit.lean','lean-toolchain','audit.py'):
+            check(name+' SHA256 '+sha(formal/name) in log, 'Lean provenance: '+name)
+        check(log.count('depends on axioms:')==9 and 'sorryAx' not in log and
+              'Inspected 9 declarations' in log, 'Proof log incomplete')
+        print('PASS: six CSVs, summary, both manuscript tables, first passes, ratio intervals and proof log.')
+        print('Paired time changes:',{k:round(v['median_change_pct'],2) for k,v in diag['pairs'].items()})
+        print('Matched primal groups:',diag['matching_groups'],'Norm-ball multiples:',diag['norm_ball_budget_range'])
+        if output is not None:
+            if output.exists():
+                raise FileExistsError('Choose a new output directory: '+str(output))
+            if figures:
+                os.environ.setdefault('MPLBACKEND','Agg')
+                os.environ.setdefault('MPLCONFIGDIR',str(work/'mpl'))
+                from analysis.figures import render
+                render(results,results/'figures')
+            (results/'tables.tex').write_text(tex,encoding='utf8',newline='\n')
+            (results/'diagnostics.json').write_text(json.dumps(diag,indent=2,allow_nan=False)+'\n',
+                                                    encoding='utf8',newline='\n')
+            shutil.copytree(results,output)
+            print('Wrote',output)
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    action=p.add_mutually_exclusive_group(required=True)
+    action.add_argument('--verify',action='store_true',help='Audit the included measurements without a new solve')
+    action.add_argument('--output',type=Path,help='Verify and regenerate into a new directory')
+    p.add_argument('--tables-only',action='store_true',help='Skip plotting for a standard-library rebuild')
+    p.add_argument('--inputs',type=Path,help='Also verify the optional sandstone-inputs.zip release asset')
+    a=p.parse_args()
+    reproduce(a.output,a.inputs,not a.tables_only)

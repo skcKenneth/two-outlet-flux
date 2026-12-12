@@ -1,0 +1,93 @@
+git -C <mathlib> rev-parse HEAD
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+exit 0
+lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+WallFluxCertificate.lean SHA256 d1cab6713aacee7637a228b324eaacf2629adccfd0dd4f0eecfe7c45e55b284e
+Audit.lean SHA256 674b91c5bf2e62f4fa07975c379eb33a7db02ba4813656bc2c228f9bfdec5222
+lean-toolchain SHA256 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a
+audit.py SHA256 66a9fd72fd860b763a83b832a75b81db6dae0119325bc8590703b3a586f6d274
+lean -j1 -o <temp>/WallFluxCertificate.olean WallFluxCertificate.lean
+exit 0
+lean -j1 Audit.lean
+def WallFluxCertificate.mv.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → (ι → ℝ) → ι → ℝ :=
+fun {ι} [Fintype ι] A v i => ∑ j, A i j * v j
+def WallFluxCertificate.dot.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] x y => ∑ i, x i * y i
+def WallFluxCertificate.positiveForm.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] A => ∀ (v : ι → ℝ), v ≠ 0 → 0 < dot v (mv A v)
+inductive WallFluxCertificate.Grounded.{u_2} : {α : Type u_2} → (α → α → ℝ) → (α → ℝ) → α → Prop
+number of parameters: 3
+constructors:
+WallFluxCertificate.Grounded.wall : ∀ {α : Type u_2} {g : α → α → ℝ} {d : α → ℝ} {i : α}, 0 < d i → Grounded g d i
+WallFluxCertificate.Grounded.step : ∀ {α : Type u_2} {g : α → α → ℝ} {d : α → ℝ} {i j : α},
+  0 < g i j → Grounded g d j → Grounded g d i
+def WallFluxCertificate.l1.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] v => ∑ i, |v i|
+def WallFluxCertificate.l2.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] v => √(∑ i, v i ^ 2)
+def WallFluxCertificate.P.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] v => ∑ i, max (v i) 0
+def WallFluxCertificate.Q.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] v => ∑ i, max (-v i) 0
+def WallFluxCertificate.epsilon.{u_2} : (ι : Type u_2) → [Fintype ι] → ℝ → ℝ → ℝ :=
+fun ι [Fintype ι] η μ => η * √↑(Fintype.card ι) / μ
+@grounded_positive_form : ∀ {ι : Type u_1} [inst : Fintype ι] {A₀ g : ι → ι → ℝ} {d : ι → ℝ},
+  (∀ (i j : ι), 0 ≤ g i j) →
+    (∀ (i j : ι), g i j = g j i) →
+      (∀ (i : ι), 0 ≤ d i) →
+        (∀ (i : ι), Grounded g d i) →
+          (∀ (v : ι → ℝ) (i : ι), mv A₀ v i = d i * v i + ∑ j, g i j * (v i - v j)) → positiveForm A₀
+@inverse_positive : ∀ {ι : Type u_1} [inst : Fintype ι] {A : ι → ι → ℝ},
+  (∀ (i j : ι), i ≠ j → A i j ≤ 0) → positiveForm A → ∀ {v : ι → ℝ}, (∀ (i : ι), 0 ≤ mv A v i) → ∀ (i : ι), 0 ≤ v i
+@ideal_box : ∀ {ι : Type u_1} [inst : Fintype ι] {A₀ : ι → ι → ℝ} {dL dR c z₀ : ι → ℝ},
+  (∀ (i j : ι), i ≠ j → A₀ i j ≤ 0) →
+    positiveForm A₀ →
+      mv A₀ 1 = dL + dR →
+        (∀ (i : ι), 0 ≤ dL i) → (∀ (i : ι), 0 ≤ c i ∧ c i ≤ dR i) → mv A₀ z₀ = c → ∀ (i : ι), 0 ≤ z₀ i ∧ z₀ i ≤ 1
+@perturbation : ∀ {ι : Type u_1} [inst : Fintype ι] {A₀ D A : ι → ι → ℝ} {c z₀ z : ι → ℝ} {η μ : ℝ},
+  A = A₀ + D →
+    0 ≤ η →
+      0 < μ →
+        (∀ (v : ι → ℝ), μ * l2 v ≤ l2 (mv A v)) →
+          (∀ (v : ι → ℝ), l2 (mv D v) ≤ η * l2 v) →
+            mv A₀ z₀ = c → mv A z = c → (∀ (i : ι), 0 ≤ z₀ i ∧ z₀ i ≤ 1) → l2 (z - z₀) ≤ epsilon ι η μ
+@projection : ∀ {ι : Type u_1} [inst : Fintype ι] {A : ι → ι → ℝ} {c z b xstar : ι → ℝ},
+  (∀ (i j : ι), A i j = A j i) → mv A z = c → mv A xstar = b → ∀ (x : ι → ℝ), dot c xstar - dot c x = dot z (b - mv A x)
+@box_bound : ∀ {ι : Type u_1} [inst : Fintype ι] {w : ι → ℝ},
+  (∀ (i : ι), 0 ≤ w i ∧ w i ≤ 1) → ∀ (v : ι → ℝ), |dot w v| ≤ max (P v) (Q v)
+@box_attained : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℝ),
+  ∃ w, (∀ (i : ι), 0 ≤ w i ∧ w i ≤ 1) ∧ |dot w v| = max (P v) (Q v)
+@sign_gain : ∀ {ι : Type u_1} [inst : Fintype ι] (v : ι → ℝ), max (P v) (Q v) ≤ l1 v ∧ l1 v ≤ 2 * max (P v) (Q v)
+@rounding_aware_cold_wall_certificate : ∀ {ι : Type u_1} [inst : Fintype ι] {A₀ D A : ι → ι → ℝ}
+  {dL dR c z₀ z b xstar x rhat ρ : ι → ℝ} {η μ Jhat δ : ℝ},
+  (∀ (i j : ι), i ≠ j → A₀ i j ≤ 0) →
+    positiveForm A₀ →
+      mv A₀ 1 = dL + dR →
+        (∀ (i : ι), 0 ≤ dL i) →
+          (∀ (i : ι), 0 ≤ c i ∧ c i ≤ dR i) →
+            A = A₀ + D →
+              (∀ (i j : ι), A i j = A j i) →
+                0 ≤ η →
+                  0 < μ →
+                    (∀ (v : ι → ℝ), μ * l2 v ≤ l2 (mv A v)) →
+                      (∀ (v : ι → ℝ), l2 (mv D v) ≤ η * l2 v) →
+                        mv A₀ z₀ = c →
+                          mv A z = c →
+                            mv A xstar = b →
+                              (∀ (i : ι), |(b - mv A x) i - rhat i| ≤ ρ i) →
+                                |dot c x - Jhat| ≤ δ →
+                                  |dot c xstar - Jhat| ≤
+                                    max (P rhat) (Q rhat) + l1 ρ + epsilon ι η μ * (l1 rhat + l1 ρ) + δ
+'WallFluxCertificate.grounded_positive_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.inverse_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.ideal_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.box_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.sign_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallFluxCertificate.rounding_aware_cold_wall_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Inspected 9 declarations including the main theorem.

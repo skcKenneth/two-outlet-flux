@@ -1,0 +1,608 @@
+{
+  "contrasts": {
+    "adjoint/fixed10": {
+      "above_one": 9,
+      "below_one": 0,
+      "complete": true,
+      "maximum": 1.8443188860422133,
+      "median": 1.7173094477677788,
+      "minimum": 1.6386409528194334,
+      "n": 9
+    },
+    "b1/adjoint": {
+      "above_one": 0,
+      "below_one": 9,
+      "complete": true,
+      "maximum": 0.6349869978037525,
+      "median": 0.6259178160921572,
+      "minimum": 0.5272708340529101,
+      "n": 9
+    },
+    "b1/fixed10": {
+      "above_one": 7,
+      "below_one": 2,
+      "complete": true,
+      "maximum": 1.1343595915136937,
+      "median": 1.0408224612765153,
+      "minimum": 0.9563606356018403,
+      "n": 9
+    },
+    "deferred/adjoint": {
+      "above_one": 0,
+      "below_one": 9,
+      "complete": true,
+      "maximum": 0.6024288736718848,
+      "median": 0.5652924483121,
+      "minimum": 0.5192540039604119,
+      "n": 9
+    },
+    "deferred/b1": {
+      "above_one": 1,
+      "below_one": 8,
+      "complete": true,
+      "maximum": 1.1135195953075012,
+      "median": 0.9366798313138486,
+      "minimum": 0.8626566615941701,
+      "n": 9
+    },
+    "deferred/fixed10": {
+      "above_one": 3,
+      "below_one": 6,
+      "complete": true,
+      "maximum": 1.0682445487613725,
+      "median": 0.9871646235596354,
+      "minimum": 0.8958037188307367,
+      "n": 9
+    }
+  },
+  "csv_sha256": {
+    "attempts.csv": "c8ae5594518bc812644638ea4f95c1eb1aef617b79f2d9f33b98702a833b5ca6",
+    "checkpoints.csv": "5ab1bf39fe21cfa430a0b2dfc07e8cee2b861b25917c5922f9b8a445dc3208e3",
+    "paired.csv": "a28bde3659cc5e7be07f274d1af718400f42ec122566ba66263c9bd52672e685",
+    "passages.csv": "c58a205dad96f0dd20d7fa55f4600155b8946398fef6ecd4c3c4b42a72111b1f",
+    "tightness_intervals.csv": "534626278c1bee0c86ab06235b17d79d58e02b6d79f55351e029b35e1e236024",
+    "trajectories.csv": "39e37860ada1b283c6d32f66e77d0d8b9a0763b17c969615f4b0d1afc174d45e"
+  },
+  "deferred": {
+    "additional_steps": {
+      "maximum": 0,
+      "median": 0,
+      "minimum": 0,
+      "n": 27
+    },
+    "enrolled": 27,
+    "passed_immediately": 27,
+    "triggered": 27
+  },
+  "diagnostics": {
+    "24": {
+      "ambiguous_passages": 0,
+      "b1": {
+        "maximum": 10,
+        "median": 10,
+        "minimum": 9,
+        "n": 9
+      },
+      "b1_lag": {
+        "maximum": 3,
+        "median": 2,
+        "minimum": 2,
+        "n": 9
+      },
+      "b1_over_b2": {
+        "maximum": 0.3101555670121306,
+        "median": 0.2812370706611721,
+        "minimum": 0.26661035771313824,
+        "n": 9
+      },
+      "b2": {
+        "maximum": 11,
+        "median": 10,
+        "minimum": 9,
+        "n": 9
+      },
+      "b2_lag": {
+        "maximum": 3,
+        "median": 3,
+        "minimum": 2,
+        "n": 9
+      },
+      "babs": {
+        "maximum": 11,
+        "median": 10,
+        "minimum": 9,
+        "n": 9
+      },
+      "babs_lag": {
+        "maximum": 3,
+        "median": 2,
+        "minimum": 2,
+        "n": 9
+      },
+      "confirmed": {
+        "maximum": 8,
+        "median": 7,
+        "minimum": 7,
+        "n": 9
+      },
+      "norm_gain": {
+        "maximum": 1.9029932742921167,
+        "median": 1.786999030792812,
+        "minimum": 1.6189939398075053,
+        "n": 9
+      },
+      "possible": {
+        "maximum": 8,
+        "median": 7,
+        "minimum": 7,
+        "n": 9
+      },
+      "sign_earlier": 1,
+      "sign_gain": {
+        "maximum": 1.9964202251609042,
+        "median": 1.9897710934262078,
+        "minimum": 1.9709959370688441,
+        "n": 9
+      },
+      "sign_steps": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9
+      },
+      "tightness": {
+        "b1": {
+          "enrolled": 18,
+          "finite_upper": 18,
+          "median_lower": 410.4095253314102,
+          "median_upper": 565.0297665220336,
+          "nominal": {
+            "maximum": 1694.27375922077,
+            "median": 497.08564696247674,
+            "minimum": 96.94025162668905,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "b2": {
+          "enrolled": 18,
+          "finite_upper": 15,
+          "median_lower": 1299.9904900272281,
+          "median_upper": 2152.876852212461,
+          "nominal": {
+            "maximum": 88739.58995364323,
+            "median": 1720.3646510428434,
+            "minimum": 363.7824167928017,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "babs": {
+          "enrolled": 18,
+          "finite_upper": 17,
+          "median_lower": 817.4391212013587,
+          "median_upper": 1229.882403754949,
+          "nominal": {
+            "maximum": 48232.60114990685,
+            "median": 1029.5616633208297,
+            "minimum": 200.46386040917452,
+            "n": 18
+          },
+          "observed": 18
+        }
+      },
+      "total_earlier": 3,
+      "total_gain": {
+        "maximum": 3.7507920118990983,
+        "median": 3.5557190154521874,
+        "minimum": 3.224188460111982,
+        "n": 9
+      },
+      "total_steps": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9
+      }
+    },
+    "32": {
+      "ambiguous_passages": 0,
+      "b1": {
+        "maximum": 11,
+        "median": 10,
+        "minimum": 10,
+        "n": 9
+      },
+      "b1_lag": {
+        "maximum": 3,
+        "median": 2,
+        "minimum": 2,
+        "n": 9
+      },
+      "b1_over_b2": {
+        "maximum": 0.27065364505454165,
+        "median": 0.2505514203058525,
+        "minimum": 0.22394586187765744,
+        "n": 9
+      },
+      "b2": {
+        "maximum": 12,
+        "median": 11,
+        "minimum": 11,
+        "n": 9
+      },
+      "b2_lag": {
+        "maximum": 4,
+        "median": 3,
+        "minimum": 3,
+        "n": 9
+      },
+      "babs": {
+        "maximum": 12,
+        "median": 11,
+        "minimum": 11,
+        "n": 9
+      },
+      "babs_lag": {
+        "maximum": 4,
+        "median": 3,
+        "minimum": 2,
+        "n": 9
+      },
+      "confirmed": {
+        "maximum": 9,
+        "median": 8,
+        "minimum": 7,
+        "n": 9
+      },
+      "norm_gain": {
+        "maximum": 2.2359236328724728,
+        "median": 2.012423113119584,
+        "minimum": 1.8643121529780426,
+        "n": 9
+      },
+      "possible": {
+        "maximum": 9,
+        "median": 8,
+        "minimum": 7,
+        "n": 9
+      },
+      "sign_earlier": 7,
+      "sign_gain": {
+        "maximum": 1.997100828473644,
+        "median": 1.9855456382311636,
+        "minimum": 1.981812493546329,
+        "n": 9
+      },
+      "sign_steps": {
+        "maximum": 1,
+        "median": 1,
+        "minimum": 0,
+        "n": 9
+      },
+      "tightness": {
+        "b1": {
+          "enrolled": 18,
+          "finite_upper": 17,
+          "median_lower": 398.5036543965387,
+          "median_upper": 461.4273141209118,
+          "nominal": {
+            "maximum": 5052.871535576796,
+            "median": 427.3006167443706,
+            "minimum": 110.69987526882085,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "b2": {
+          "enrolled": 18,
+          "finite_upper": 11,
+          "median_lower": 1151.4304477349494,
+          "median_upper": 6330.1828460733805,
+          "nominal": {
+            "maximum": 20167.004159899265,
+            "median": 2011.2451309225753,
+            "minimum": 489.0195572765347,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "babs": {
+          "enrolled": 18,
+          "finite_upper": 11,
+          "median_lower": 743.593944038755,
+          "median_upper": 2525.554850739728,
+          "nominal": {
+            "maximum": 10021.254490879464,
+            "median": 1025.5616216447488,
+            "minimum": 266.1214695011755,
+            "n": 18
+          },
+          "observed": 18
+        }
+      },
+      "total_earlier": 8,
+      "total_gain": {
+        "maximum": 4.465364939613416,
+        "median": 3.991196692396645,
+        "minimum": 3.694759033444688,
+        "n": 9
+      },
+      "total_steps": {
+        "maximum": 1,
+        "median": 1,
+        "minimum": 0,
+        "n": 9
+      }
+    },
+    "96": {
+      "ambiguous_passages": 0,
+      "b1": {
+        "maximum": 17,
+        "median": 16,
+        "minimum": 15,
+        "n": 9
+      },
+      "b1_lag": {
+        "maximum": 5,
+        "median": 4,
+        "minimum": 3,
+        "n": 9
+      },
+      "b1_over_b2": {
+        "maximum": 0.18053344732257867,
+        "median": 0.17254843371046277,
+        "minimum": 0.1449103479214495,
+        "n": 9
+      },
+      "b2": {
+        "maximum": 19,
+        "median": 17,
+        "minimum": 16,
+        "n": 9
+      },
+      "b2_lag": {
+        "maximum": 6,
+        "median": 5,
+        "minimum": 4,
+        "n": 9
+      },
+      "babs": {
+        "maximum": 18,
+        "median": 16,
+        "minimum": 16,
+        "n": 9
+      },
+      "babs_lag": {
+        "maximum": 6,
+        "median": 4,
+        "minimum": 3,
+        "n": 9
+      },
+      "confirmed": {
+        "maximum": 13,
+        "median": 12,
+        "minimum": 10,
+        "n": 9
+      },
+      "norm_gain": {
+        "maximum": 3.4590473610527486,
+        "median": 2.918565494822408,
+        "minimum": 2.784378963506304,
+        "n": 9
+      },
+      "possible": {
+        "maximum": 13,
+        "median": 12,
+        "minimum": 10,
+        "n": 9
+      },
+      "sign_earlier": 6,
+      "sign_gain": {
+        "maximum": 1.9950054775847614,
+        "median": 1.9890718294334588,
+        "minimum": 1.981418270639354,
+        "n": 9
+      },
+      "sign_steps": {
+        "maximum": 1,
+        "median": 1,
+        "minimum": 0,
+        "n": 9
+      },
+      "tightness": {
+        "b1": {
+          "enrolled": 18,
+          "finite_upper": 11,
+          "median_lower": 283.827962906377,
+          "median_upper": 2407.012070652877,
+          "nominal": {
+            "maximum": 5391.268556322426,
+            "median": 515.6628455272364,
+            "minimum": 175.33967805121407,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "b2": {
+          "enrolled": 18,
+          "finite_upper": 0,
+          "median_lower": 507.87806292729897,
+          "median_upper": "inf",
+          "nominal": {
+            "maximum": 30704.63997219272,
+            "median": 3268.4433689679845,
+            "minimum": 1087.9943896948582,
+            "n": 18
+          },
+          "observed": 18
+        },
+        "babs": {
+          "enrolled": 18,
+          "finite_upper": 3,
+          "median_lower": 306.0082464122557,
+          "median_upper": "inf",
+          "nominal": {
+            "maximum": 6417.175393033073,
+            "median": 1095.1920849567114,
+            "minimum": 347.42128771191125,
+            "n": 18
+          },
+          "observed": 18
+        }
+      },
+      "total_earlier": 9,
+      "total_gain": {
+        "maximum": 6.900818432525348,
+        "median": 5.795474224228575,
+        "minimum": 5.539139781744663,
+        "n": 9
+      },
+      "total_steps": {
+        "maximum": 2,
+        "median": 1,
+        "minimum": 1,
+        "n": 9
+      }
+    }
+  },
+  "matched_first_repeat": 54,
+  "max_worker_seconds": 32.6344645999925,
+  "methods": {
+    "adjoint": {
+      "certifications": {
+        "maximum": 13,
+        "median": 12,
+        "minimum": 10,
+        "n": 27
+      },
+      "enrolled": 27,
+      "iterations": {
+        "maximum": 13,
+        "median": 12,
+        "minimum": 10,
+        "n": 27
+      },
+      "qualified": 27,
+      "seconds": {
+        "maximum": 10.902947599999607,
+        "median": 9.257062099990435,
+        "minimum": 7.141058499997598,
+        "n": 27
+      },
+      "stage_medians": {
+        "adjoint": 3.811464899990824,
+        "assembly": 0.06755199999315664,
+        "delivery": 0.00015339998935814947,
+        "monitor": 0.4828292999736732,
+        "primal": 1.4619211999379331,
+        "setup": 3.359262599988142
+      }
+    },
+    "b1": {
+      "certifications": {
+        "maximum": 17,
+        "median": 16,
+        "minimum": 15,
+        "n": 27
+      },
+      "enrolled": 27,
+      "iterations": {
+        "maximum": 17,
+        "median": 16,
+        "minimum": 15,
+        "n": 27
+      },
+      "qualified": 27,
+      "seconds": {
+        "maximum": 6.408598300011363,
+        "median": 5.618172999995295,
+        "minimum": 4.280328799999552,
+        "n": 27
+      },
+      "stage_medians": {
+        "adjoint": 0.0,
+        "assembly": 0.06778369999665301,
+        "delivery": 0.00015069999790284783,
+        "monitor": 0.44155819997831713,
+        "primal": 1.7935105000069598,
+        "setup": 3.3011727999983123
+      }
+    },
+    "deferred": {
+      "certifications": {
+        "maximum": 1,
+        "median": 1,
+        "minimum": 1,
+        "n": 27
+      },
+      "enrolled": 27,
+      "iterations": {
+        "maximum": 17,
+        "median": 16,
+        "minimum": 15,
+        "n": 27
+      },
+      "qualified": 27,
+      "seconds": {
+        "maximum": 6.046944200003054,
+        "median": 5.196292799999355,
+        "minimum": 3.8724473000038415,
+        "n": 27
+      },
+      "stage_medians": {
+        "adjoint": 0.0,
+        "assembly": 0.06983089999994263,
+        "delivery": 0.0001551999885123223,
+        "monitor": 0.06697860000713263,
+        "primal": 1.768694400016102,
+        "setup": 3.3496759999979986
+      }
+    },
+    "fixed10": {
+      "certifications": {
+        "maximum": 0,
+        "median": 0,
+        "minimum": 0,
+        "n": 27
+      },
+      "enrolled": 27,
+      "iterations": {
+        "maximum": 17,
+        "median": 16,
+        "minimum": 15,
+        "n": 27
+      },
+      "qualified": 27,
+      "seconds": {
+        "maximum": 6.472842499992112,
+        "median": 5.23145160000422,
+        "minimum": 3.9425636999949347,
+        "n": 27
+      },
+      "stage_medians": {
+        "adjoint": 0.0,
+        "assembly": 0.06665920000523329,
+        "delivery": 0.0001297999988310039,
+        "monitor": 0.034618999998201616,
+        "primal": 1.811080799991032,
+        "setup": 3.325151899989578
+      }
+    }
+  },
+  "peak_rss_bytes": 755359744,
+  "qualification": {
+    "qualified": 162
+  },
+  "registration_sha256": "ee473d04a62bf469f4869e0e3c886b18b15fe3e9e2a5b6ad64c1bc28a396ab57",
+  "replay_seconds": 57.36954629996035,
+  "replayed": 27,
+  "slots": 162,
+  "source_commit": "83b314e60507f44373acbe26c57dbde56c75d53c",
+  "trajectory_points": 347,
+  "worker_seconds": 851.3504803999676,
+  "worker_status": {
+    "OK": 81
+  },
+  "workers": 81
+}
