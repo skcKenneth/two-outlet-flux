@@ -1,4 +1,4 @@
-"""Verify the registered study or regenerate the paper tables and figure."""
+"""Verify the registered study or regenerate the paper data and figures."""
 from pathlib import Path
 from zipfile import ZipFile
 import argparse
@@ -75,7 +75,7 @@ def reproduce(output=None, inputs=None, figures=True):
             check(name+' SHA256 '+sha(formal/name) in log, 'Lean provenance: '+name)
         check(log.count('depends on axioms:')==9 and 'sorryAx' not in log and
               'Inspected 9 declarations' in log, 'Proof log incomplete')
-        print('PASS: six CSVs, summary, both manuscript tables, first passes, ratio intervals and proof log.')
+        print('PASS: six CSVs, summary, time ratios and bound comparison, first passes, ratio intervals and proof log.')
         print('Paired time changes:',{k:round(v['median_change_pct'],2) for k,v in diag['pairs'].items()})
         print('Matched primal groups:',diag['matching_groups'],'Norm-ball multiples:',diag['norm_ball_budget_range'])
         if output is not None:

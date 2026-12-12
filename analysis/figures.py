@@ -1,4 +1,4 @@
-"""Build the 122 mm LNCS figures from the study's two audited CSVs.
+"""Build the 122 mm LNCS figures from the audited tables and image fields.
 
     python -m analysis.figures --input results --output figures
 
@@ -226,6 +226,17 @@ def mechanism(traces, stops):
 
 
 CAPTIONS = {
+    "outlets": "S1 at 96³. The cube shows solid fraction, dark for pores. The map gives "
+               "reference flux per cold-wall cell, scaled by 10³. Outlets A and B split "
+               "the central strip. Derived from Imperial College data, CC BY 4.0.",
+    "schedule": "S8, first repeat at 96³. Each flux test checks both outlets. "
+                "Primal steps only. The two preceding adjoint solves are charged in cold time.",
+    "rock_cost": "Change from Every step to Deferred in percent of the three-run Every step "
+                 "median per rock. Bars show total cold time and the final row shows monitoring. "
+                 "Central sections (x index 48) show solid fraction, dark for pores. "
+                 "Derived from Imperial College data, CC BY 4.0.",
+    "threshold": "First replayed signed pass per rock at 96³. Each segment joins two "
+                 "bounds at one iterate. Underlines mark rocks saving one step. Shading denotes passage.",
     "cost_steps": "Cold time and primal stopping step at 96³. Markers give medians and "
                   "horizontal spans give observed ranges for three timed runs per policy "
                   "and rock (108 solves). Rows within each rock follow legend order.",
@@ -242,24 +253,33 @@ CAPTIONS = {
 
 
 def render(input_dir, output_dir):
-    sources = {name: (input_dir / name).read_bytes() for name in ("attempts.csv", "trajectories.csv")}
+    from analysis import panels, geometry
+    sources = {name: (input_dir / name).read_bytes() for name in ("attempts.csv", "trajectories.csv", "checkpoints.csv")}
     runs, traces, stops = read_study(sources)
+    plotted, sections = panels.extract(sources, traces, stops, ROCKS, BUDGET, METHODS)
     metadata = {
         "source_sha256": {name: hashlib.sha256(raw).hexdigest() for name, raw in sources.items()},
         "timed_attempts": len(runs), "replayed_cases": len(traces), "target": BUDGET,
         "matplotlib": mpl.__version__, "width_mm": WIDTH_MM, "png_dpi": DPI,
         "captions": CAPTIONS,
+        "geometry_sha256": hashlib.sha256(geometry.CACHE.read_bytes()).hexdigest(),
+        "data_credit": "Imperial College Consortium on Pore-scale Imaging and Modelling, CC BY 4.0 (data/ATTRIBUTION.md)",
     }
     with mpl.rc_context(STYLE):
         plots = {"cost_steps": cost_steps(runs), "bounds_replay": bounds_replay(traces, stops),
-                 "mechanism": mechanism(traces, stops)}
+                 "mechanism": mechanism(traces, stops), "outlets": geometry.figure(),
+                 "schedule": panels.schedule(_canvas, plotted["schedule"], dict(zip(METHODS, POLICIES))),
+                 "rock_cost": panels.costs(_canvas, plotted["cost"], sections),
+                 "threshold": panels.threshold(_canvas, plotted["threshold"], RUST, VIOLET)}
         output_dir.mkdir(exist_ok=True, parents=True)
         for name, fig in plots.items():
             fig.savefig(output_dir / f"{name}.pdf", metadata={"CreationDate": None,
                         "Title": name.replace("_", " "), "Subject": CAPTIONS[name]})
             fig.savefig(output_dir / f"{name}.png", dpi=DPI)
+    (output_dir / "visual_data.json").write_text(
+        json.dumps(plotted, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
     (output_dir / "figures.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
